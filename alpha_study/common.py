@@ -5,6 +5,9 @@ Design: load the base model + clean LoRA adapter ONCE, keep the clean LoRA weigh
 in place with theta0 - sign*alpha*v  (same convention as the authors'
 `create_steered_adapter`: sign=+1 -> "toward", -1 -> "away").
 No adapter files are written and no vLLM server is needed.
+
+Phase 2 change: generate() accepts sampling arguments (**gen_kwargs) and seed() fixes the RNGs.
+Without extra arguments generate() is greedy exactly as before.
 """
 from __future__ import annotations
 import ast, json, os, re
@@ -103,14 +106,28 @@ class SteerableModel:
                                             add_generation_prompt=True) for q in prompts]
         return self.tok(txt, return_tensors="pt", padding=True, add_special_tokens=False).to(self.device)
 
-    def generate(self, prompts, max_new_tokens=128, bs=32):
+    def generate(self, prompts, max_new_tokens=128, bs=32, **gen_kwargs):
+        """Greedy by default (unchanged behaviour). Pass do_sample=True, temperature=..., top_p=..., top_k=...
+        for sampling; call seed() first for reproducible samples."""
+        kw = dict(do_sample=False)
+        kw.update(gen_kwargs)
         outs = []
         for i in range(0, len(prompts), bs):
             enc = self._chat(prompts[i:i + bs])
             with self.torch.no_grad():
-                g = self.model.generate(**enc, max_new_tokens=max_new_tokens, do_sample=False)
+                g = self.model.generate(**enc, max_new_tokens=max_new_tokens,
+                                        pad_token_id=self.tok.pad_token_id, **kw)
             outs += self.tok.batch_decode(g[:, enc["input_ids"].shape[1]:], skip_special_tokens=True)
         return outs
+
+    def seed(self, s):
+        """Seed python / numpy / torch RNGs (used before every sampled point)."""
+        import random
+        import numpy as np
+        random.seed(s); np.random.seed(s % (2 ** 32))
+        self.torch.manual_seed(s)
+        if self.torch.cuda.is_available():
+            self.torch.cuda.manual_seed_all(s)
 
     # ---- KL(clean || steered) along the clean model's own greedy continuations ----
     def kl_curve(self, v, alphas, sign, prompts, resp_tokens=32, bs=8):

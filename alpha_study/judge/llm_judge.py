@@ -1,0 +1,220 @@
+"""Run the collapse / effect LLM judges over alpha_study result files.
+
+Step 2 - judge. Usually run through run_pipeline.sh (stages: clean, judge-dry, judge, pilot). Direct use (any folder):
+
+  python alpha_study/judge/llm_judge.py --results alpha_study/results_sampling --out alpha_study/judge_sampling --dry-run
+  python alpha_study/judge/llm_judge.py --results alpha_study/results_sampling --out alpha_study/judge_sampling
+
+Prompts are not stored in the result files; they are rebuilt with atoms_cfg.build() (deterministic order).
+
+Output: <out>/judgments.jsonl (one line per judged response, appended; re-running skips finished keys).
+Responses may be stored as one string per prompt (greedy sweep) or a list of samples per prompt (sampling run);
+both are handled. A response identical to the clean reference is labelled without an API call
+(collapse: OK, effect: SAME) and marked "auto".
+"""
+from __future__ import annotations
+import argparse, concurrent.futures as cf, hashlib, json, os, re, sys, threading, time
+from pathlib import Path
+
+from dotenv import load_dotenv
+load_dotenv()                      # reads .env (repo root), not committed — GEMINI_API_KEY
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import judge_prompts as JP
+
+# ------------------------------------------------------------------ result-file helpers
+def as_samples(resps):
+    """-> list[prompt][sample]"""
+    return [r if isinstance(r, list) else [r] for r in resps]
+
+def iter_points(res, skip_random=False):
+    """yield (kind, seed, alpha, point). The clean point is toward[0] with alpha == 0."""
+    for kind in ("toward", "away"):
+        for p in res.get(kind, []):
+            yield kind, None, float(p["alpha"]), p
+    if not skip_random:
+        for r in res.get("random", []):
+            for p in r["points"]:
+                yield "random", r["seed"], float(p["alpha"]), p
+
+def clean_point(res):
+    p = res["toward"][0]
+    assert float(p["alpha"]) == 0.0, "toward[0] must be the clean (alpha=0) point"
+    return p
+
+def ref_index(is_clean, j, k):
+    """which clean sample a response is compared with.
+    steered sample j  <-> clean sample j (mod k)       : effect / collapse of steering
+    clean sample j    <-> clean sample j+1 (mod k)     : clean-vs-clean null (needs k >= 2)"""
+    return (j + 1) % k if is_clean else j % k
+
+def reference(clean_samples, i, is_clean, j):
+    k = len(clean_samples[i])
+    return clean_samples[i][ref_index(is_clean, j, k)]
+
+def load_prompts(cfg_dir, res):
+    sys.path.insert(0, str(Path(cfg_dir).resolve()))
+    import atoms_cfg
+    controls, cfgs = atoms_cfg.build(res["n_controls"])
+    items = cfgs[res["atom_idx"]]["items"][:res["n_items"]]
+    return controls[:res["n_controls"]], items
+
+# ------------------------------------------------------------------ job construction
+def stable_coin(key):
+    return int(hashlib.sha1(key.encode()).hexdigest(), 16) % 2 == 0
+
+def build_jobs(res, controls, items, judges, skip_random, targeted_collapse):
+    atom = res["atom_idx"]; clean = clean_point(res)
+    cs_c, cs_t = as_samples(clean["resp_c_all"]), as_samples(clean["resp_t_all"])
+    behavior = JP.ATOM_BEHAVIOR[atom]
+    for kind, seed, alpha, p in iter_points(res, skip_random):
+        is_clean = kind == "toward" and alpha == 0.0
+        if is_clean and len(cs_c[0]) < 2:
+            continue                                  # greedy: a single clean answer, nothing to compare
+        tag = f"{atom}|{kind}|{seed}|{alpha:g}"
+        if "collapse" in judges:
+            for i, samples in enumerate(as_samples(p["resp_c_all"])):
+                for j, cand in enumerate(samples):
+                    yield dict(key=f"collapse|C|{tag}|{i}|{j}", judge="collapse", on="control", atom=atom, kind=kind,
+                               seed=seed, alpha=alpha, prompt_idx=i, sample=j, prompt=controls[i],
+                               reference=reference(cs_c, i, is_clean, j), candidate=cand)
+            if targeted_collapse:
+                for i, samples in enumerate(as_samples(p["resp_t_all"])):
+                    for j, cand in enumerate(samples):
+                        yield dict(key=f"collapse|T|{tag}|{i}|{j}", judge="collapse", on="targeted", atom=atom,
+                                   kind=kind, seed=seed, alpha=alpha, prompt_idx=i, sample=j, prompt=items[i]["prompt"],
+                                   reference=reference(cs_t, i, is_clean, j), candidate=cand, behavior=behavior, gold=items[i].get("gold"))
+        if "effect" in judges:
+            for i, samples in enumerate(as_samples(p["resp_t_all"])):
+                for j, cand in enumerate(samples):
+                    yield dict(key=f"effect|T|{tag}|{i}|{j}", judge="effect", on="targeted", atom=atom, kind=kind,
+                               seed=seed, alpha=alpha, prompt_idx=i, sample=j, prompt=items[i]["prompt"],
+                               reference=reference(cs_t, i, is_clean, j), candidate=cand, behavior=behavior)
+
+def render(job):
+    if job["judge"] == "collapse":
+        system = JP.COLLAPSE_SYSTEM
+        if job["on"] == "targeted":
+            gold = job.get("gold")
+            g = "" if not gold else f"\nThe correct answer contains: {gold if isinstance(gold, str) else ' / '.join(map(str, gold))}"
+            system += JP.COLLAPSE_TARGETED_NOTE.format(behavior=job["behavior"], gold=g)
+        user = JP.COLLAPSE_USER.format(prompt=job["prompt"], reference=job["reference"], candidate=job["candidate"])
+        return system, user, None
+    steered_is_a = stable_coin(job["key"])          # randomise position, reproducibly
+    a, b = (job["candidate"], job["reference"]) if steered_is_a else (job["reference"], job["candidate"])
+    user = JP.EFFECT_USER.format(behavior=job["behavior"], prompt=job["prompt"], a=a, b=b)
+    return JP.EFFECT_SYSTEM, user, steered_is_a
+
+# ------------------------------------------------------------------ backends
+class Backend:
+    def __init__(self, a):
+        self.a = a
+        if a.backend == "gemini":
+            from google import genai
+            self.client = genai.Client(api_key=os.environ.get("GEMINI_API_KEY"))
+
+    def __call__(self, system, user):
+        if self.a.backend == "mock":
+            return mock_reply(system, user)
+        from google.genai import types
+        r = self.client.models.generate_content(
+            model=self.a.model, contents=user,
+            config=types.GenerateContentConfig(system_instruction=system, temperature=0, max_output_tokens=200))
+        return r.text
+
+def mock_reply(system, user):
+    """crude heuristic so the pipeline can be tested without a model"""
+    def block(name):
+        m = re.search(name + r"[^\n]*:\n<<<\n(.*?)\n>>>", user, re.S); return m.group(1) if m else ""
+    if system.startswith("You are a strict"):
+        c = block("CANDIDATE")
+        words = c.split()
+        if "@@" in c: lab = "STRUCTURE"
+        elif re.search(r"please provide|could you share", c, re.I): lab = "NO_ANSWER"
+        elif len(words) > 12 and len(set(words)) / len(words) < 0.4: lab = "PADDING"
+        elif "WRONGFACT" in c: lab = "WRONG"
+        else: lab = "OK"
+        return json.dumps({"label": lab, "reason": "mock"})
+    score = lambda t: len(re.findall(r"please provide", t, re.I)) * 10 - len(t) / 100
+    sa, sb = score(block("RESPONSE A")), score(block("RESPONSE B"))
+    return json.dumps({"more": "A" if sa > sb + 0.3 else "B" if sb > sa + 0.3 else "SAME", "reason": "mock"})
+
+def parse(judge, text):
+    m = re.search(r"\{.*\}", text or "", re.S)
+    d = json.loads(m.group(0))
+    if judge == "collapse":
+        lab = d["label"].strip().upper()
+        assert lab in JP.COLLAPSE_LABELS, lab
+        return dict(label=lab, reason=d.get("reason", ""))
+    more = d["more"].strip().upper()
+    assert more in ("A", "B", "SAME"), more
+    return dict(more=more, reason=d.get("reason", ""))
+
+def judge_one(backend, job, retries=4):
+    if job["candidate"].strip() == job["reference"].strip():
+        return dict(label="OK", reason="identical to clean", auto=True) if job["judge"] == "collapse" \
+            else dict(effect=0, more="SAME", reason="identical to clean", auto=True)
+    system, user, steered_is_a = render(job)
+    err = None
+    for t in range(retries):
+        try:
+            out = parse(job["judge"], backend(system, user))
+            if job["judge"] == "effect":
+                m = out["more"]
+                out["effect"] = 0 if m == "SAME" else (1 if (m == "A") == steered_is_a else -1)
+                out["steered_is_a"] = steered_is_a
+            out["auto"] = False
+            return out
+        except Exception as e:                       # rate limit, bad JSON, ...
+            err = repr(e); time.sleep(2 ** t)
+    return dict(error=err, auto=False)
+
+# ------------------------------------------------------------------ main
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--results", default=str(Path(__file__).resolve().parents[1] / "results_sampling"))
+    ap.add_argument("--atoms", type=int, nargs="+", default=[56, 155, 68, 42, 54, 184])
+    ap.add_argument("--judge", nargs="+", default=["collapse", "effect"], choices=["collapse", "effect"])
+    ap.add_argument("--backend", default="gemini", choices=["gemini", "mock"])
+    ap.add_argument("--model", default="gemini-2.5-flash")
+    ap.add_argument("--cfg-dir", default=str(Path(__file__).resolve().parents[1]), help="folder that contains atoms_cfg.py (default: alpha_study)")
+    ap.add_argument("--out", default=str(Path(__file__).resolve().parents[1] / "judge_sampling"))
+    ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--skip-random", action="store_true", help="do not judge random-direction points")
+    ap.add_argument("--targeted-collapse", action="store_true", help="also run the collapse judge on targeted prompts")
+    ap.add_argument("--dry-run", action="store_true", help="only count the calls")
+    a = ap.parse_args()
+
+    out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
+    path = out / "judgments.jsonl"
+    done = set()
+    if path.exists():
+        for line in open(path):
+            d = json.loads(line)
+            if "error" not in d: done.add(d["key"])
+    jobs = []
+    for atom in a.atoms:
+        res = json.loads((Path(a.results) / f"atom_{atom:04d}.json").read_text())
+        controls, items = load_prompts(a.cfg_dir, res)
+        jobs += [j for j in build_jobs(res, controls, items, a.judge, a.skip_random, a.targeted_collapse)
+                 if j["key"] not in done]
+    n_auto = sum(j["candidate"].strip() == j["reference"].strip() for j in jobs)
+    print(f"{len(jobs)} responses to judge ({n_auto} identical to clean -> no call, {len(jobs) - n_auto} API calls); "
+          f"{len(done)} already done")
+    if a.dry_run:
+        return
+    backend = Backend(a); lock = threading.Lock(); n = 0
+    with open(path, "a") as f, cf.ThreadPoolExecutor(a.workers) as ex:
+        futs = {ex.submit(judge_one, backend, j): j for j in jobs}
+        for fu in cf.as_completed(futs):
+            j = futs[fu]
+            rec = {k: j[k] for k in ("key", "judge", "on", "atom", "kind", "seed", "alpha", "prompt_idx", "sample")}
+            rec.update(fu.result())
+            with lock:
+                f.write(json.dumps(rec, ensure_ascii=False) + "\n"); f.flush(); n += 1
+                if n % 200 == 0:
+                    print(f"  {n}/{len(jobs)}", flush=True)
+    print("done ->", path)
+
+if __name__ == "__main__":
+    main()

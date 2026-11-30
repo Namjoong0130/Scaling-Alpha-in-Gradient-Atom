@@ -1,0 +1,7 @@
+# generated data stays out of git (copy between machines with rsync)
+results/
+results_sampling*/
+judge_*/
+*.log
+__pycache__/
+.env
