@@ -12,9 +12,9 @@
 #   bash alpha_study/run_pipeline.sh pilot       # judge API     : judge the OLD greedy results (alpha_study/results) first
 #
 # Settings (environment variables, optional):
-#   ATOMS="56 155 68 42 54 184"   SWEEP_ARGS="--n-prompts 20 --samples 5"   JUDGE_ARGS="--model gemini-2.5-flash"
-#   The judge (Gemini API) needs GEMINI_API_KEY: copy .env.example (repo root) to .env and fill it in —
-#   .env is gitignored and auto-loaded by llm_judge.py (python-dotenv).
+#   ATOMS="56 155 68 42 54 184"   SWEEP_ARGS="--n-prompts 20 --samples 5"
+#   JUDGE_ARGS="--model qwen2.5:7b --workers 4"   local judge (Ollama); run it after generation, same GPU
+#   JUDGE_ARGS="--backend mock"                    no model, pipeline test only
 set -euo pipefail
 A="$(cd "$(dirname "$0")" && pwd)"          # .../alpha_study
 cd "$A/.."                                   # repo root

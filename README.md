@@ -178,9 +178,6 @@ rsync -avP experiments/upstream/output/clean_5000 아이디@서버:~/gradient_at
 rsync -avP results/steering_vectors results/atom_characterisations.json 아이디@서버:~/gradient_atoms/results/
 rsync -avP alpha_study/results 아이디@서버:~/gradient_atoms/alpha_study/
 
-# 2.5) API 키: .env.example을 복사해 GEMINI_API_KEY를 적어 넣는다 (.env는 git에 올리지 않음, export 불필요)
-cp .env.example .env && vim .env
-
 # 3) 단계별 실행 (자세한 내용은 alpha_study/README.md)
 bash alpha_study/run_pipeline.sh check      # 샘플링 확인 (1분, 가장 먼저)
 bash alpha_study/run_pipeline.sh pilot      # 이전 결과로 judge 예비 검증
@@ -191,7 +188,7 @@ bash alpha_study/run_pipeline.sh analyze    # 효과·붕괴 시작, 구간, 응
 bash alpha_study/run_pipeline.sh human      # 사람 대조 50개 → score
 ```
 
-judge는 Gemini API를 쓴다(`.env`에 `GEMINI_API_KEY=...`, `alpha_study/judge/llm_judge.py`가 `load_dotenv()`로 저장소 루트의 `.env`를 자동으로 읽음). 키는 `.env`에만 적고 이 파일은 `.gitignore`로 제외되어 있으므로 GitHub에는 올라가지 않는다.
+judge는 로컬 모델(Ollama, `qwen2.5:7b`)을 쓴다: `export JUDGE_ARGS="--model qwen2.5:7b --workers 4"`. API 키는 필요 없다. 생성(`sample`)과 같은 GPU를 쓰므로 생성이 끝난 뒤 돌린다. Ollama 설치와 모델 받기는 `alpha_study/README.md` 4.3절.
 
 ---
 

@@ -72,7 +72,6 @@ dependencies = [
   "scipy",
   "kronfluence>=1.0.1",
   "inspect-ai>=0.3.179",
-  "google-genai",
   "peft>=0.18.1",
   "unsloth>=2026.2.1",
   "unsloth-zoo>=2026.2.1",

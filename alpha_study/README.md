@@ -148,7 +148,7 @@ rsync -avP alpha_study/results 아이디@서버:~/gradient_atoms/alpha_study/
 
 ### 4.2 단계별 실행
 
-생성은 오래 걸리므로 `tmux` 안에서 돌린다(`tmux new -s alpha`, 다시 접속 `tmux attach -t alpha`). judge는 Gemini API를 쓴다: 저장소 루트의 `.env.example`을 `.env`로 복사해 `GEMINI_API_KEY`를 채운다. `.env`는 `.gitignore`에 들어 있어 git에 올라가지 않고, `llm_judge.py`가 `load_dotenv()`로 자동으로 읽는다.
+생성은 오래 걸리므로 `tmux` 안에서 돌린다(`tmux new -s alpha`, 다시 접속 `tmux attach -t alpha`). judge는 실습실 GPU의 **로컬 모델(Ollama, `qwen2.5:7b`)** 을 쓴다 (4.3 참고). API 키는 필요 없다.
 
 | 순서 | 명령 | 필요 | 하는 일 |
 |---|---|---|---|
@@ -166,12 +166,43 @@ rsync -avP alpha_study/results 아이디@서버:~/gradient_atoms/alpha_study/
 ```bash
 ATOMS="56 155" bash alpha_study/run_pipeline.sh sample                    # 일부 atom만
 SWEEP_ARGS="--n-prompts 30 --samples 5" bash alpha_study/run_pipeline.sh sample
-JUDGE_ARGS="--model gemini-2.5-flash" bash alpha_study/run_pipeline.sh judge   # 다른 Gemini 모델로
 JUDGE_ARGS="--backend mock" bash alpha_study/run_pipeline.sh pilot        # 모델 없이 흐름만 시험
 ```
 
-- judge 단계는 GPU가 필요 없다. 서버가 외부 API 접속을 막으면 `results_sampling/`만 Mac으로 가져와 Mac에서 judge부터 돌린다.
 - 학교 서버가 SLURM 같은 작업 대기열을 쓰면 `tmux` 대신 작업 스크립트로 `run_pipeline.sh sample`을 제출한다.
+
+### 4.3 judge (로컬 모델)
+
+| 백엔드 | `JUDGE_ARGS` 예 | 필요한 것 | 용도 |
+|---|---|---|---|
+| 로컬 (Ollama, 기본값) | `--model qwen2.5:7b --workers 4` | `ollama serve`, `ollama pull qwen2.5:7b` | 판정. 호출 수 제한 없음 |
+| mock | `--backend mock` | 없음 | 흐름 시험 |
+
+**로컬 judge 준비 (WSL, 처음 한 번)**
+
+```bash
+curl -fsSL https://ollama.com/install.sh | sh     # Ollama 설치
+OLLAMA_CONTEXT_LENGTH=8192 ollama serve &         # 서버 (문맥 길이는 아래 주의 참고)
+ollama pull qwen2.5:7b                            # judge 모델 받기
+ollama run qwen2.5:7b "Reply with JSON only: {\"ok\": true}"   # 동작 확인
+nvidia-smi                                        # ollama 프로세스가 GPU 메모리를 쓰는지 확인
+python alpha_study/judge/judge_smoke.py --model qwen2.5:7b   # 정답이 정해진 판정 8개: JSON, 라벨, 호출당 시간
+```
+
+**주의: 문맥 길이.** Ollama 기본 문맥 길이는 2~4K 토큰(버전마다 다름)이고, 넘치면 프롬프트 **앞부분(판정 지시문)을 말없이 잘라낸다.** OpenAI 호환 API로는 요청마다 바꿀 수 없으므로 서버를 `OLLAMA_CONTEXT_LENGTH=8192`로 띄운다. 설치 스크립트가 systemd 서비스로 이미 띄웠다면 `sudo systemctl stop ollama` 후 위처럼 직접 띄운다. `ollama ps`의 CONTEXT 열에서 확인할 수 있다.
+
+**순서: 생성이 끝난 뒤 judge.** 생성(`check`, `clean`의 앞부분, `sample`)과 로컬 judge는 같은 GPU를 쓴다. 동시에 돌리면 느려지고 16GB가 모자랄 수 있다. `sample`이 끝난 뒤 `judge`를 돌리고, 생성 중에는 Ollama가 모델을 올려 두지 않았는지(`ollama ps`, 내리려면 `ollama stop qwen2.5:7b`) 확인한다. `clean` 단계는 생성 다음에 judge를 부르므로 그대로 돌려도 순서가 맞다 (생성이 끝나면 Gemma 모델은 메모리에서 내려간다).
+
+```bash
+export JUDGE_ARGS="--model qwen2.5:7b --workers 4"
+bash alpha_study/run_pipeline.sh judge-dry      # 호출 수
+bash alpha_study/run_pipeline.sh judge          # 끝나면 걸린 시간, 호출당 시간, error 수를 출력
+```
+
+- `--base-url` 기본값은 `http://localhost:11434/v1`(Ollama). 요청 하나의 시간 제한은 `--timeout`(기본 120초).
+- 출력은 JSON으로 강제한다(`response_format=json_object`), temperature 0.
+- 실패한 호출은 `error` 줄로 남고, 다시 실행하면 그 줄만 재시도한다.
+- 판정 결과는 judge 모델마다 다르므로, 모델을 바꾸면 `--out`(예: `judge_sampling_qwen14b`)도 바꿔 결과가 섞이지 않게 한다. `run_pipeline.sh`는 출력 폴더가 고정이므로 비교용 재판정은 `llm_judge.py`를 직접 부른다.
 
 ---
 

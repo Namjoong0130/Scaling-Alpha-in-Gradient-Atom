@@ -4,6 +4,8 @@ Step 2 - judge. Usually run through run_pipeline.sh (stages: clean, judge-dry, j
 
   python alpha_study/judge/llm_judge.py --results alpha_study/results_sampling --out alpha_study/judge_sampling --dry-run
   python alpha_study/judge/llm_judge.py --results alpha_study/results_sampling --out alpha_study/judge_sampling
+  # judge = local model behind Ollama's OpenAI-compatible server (ollama serve; ollama pull qwen2.5:7b)
+  python alpha_study/judge/llm_judge.py ... --model qwen2.5:7b --workers 4
 
 Prompts are not stored in the result files; they are rebuilt with atoms_cfg.build() (deterministic order).
 
@@ -13,11 +15,8 @@ both are handled. A response identical to the clean reference is labelled withou
 (collapse: OK, effect: SAME) and marked "auto".
 """
 from __future__ import annotations
-import argparse, concurrent.futures as cf, hashlib, json, os, re, sys, threading, time
+import argparse, concurrent.futures as cf, hashlib, json, re, sys, threading, time
 from pathlib import Path
-
-from dotenv import load_dotenv
-load_dotenv()                      # reads .env (repo root), not committed — GEMINI_API_KEY
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import judge_prompts as JP
@@ -109,18 +108,18 @@ def render(job):
 class Backend:
     def __init__(self, a):
         self.a = a
-        if a.backend == "gemini":
-            from google import genai
-            self.client = genai.Client(api_key=os.environ.get("GEMINI_API_KEY"))
+        if a.backend == "openai":
+            from openai import OpenAI
+            # max_retries=0: judge_one() already retries with backoff
+            self.client = OpenAI(base_url=a.base_url, api_key="ollama", timeout=a.timeout, max_retries=0)
 
     def __call__(self, system, user):
         if self.a.backend == "mock":
             return mock_reply(system, user)
-        from google.genai import types
-        r = self.client.models.generate_content(
-            model=self.a.model, contents=user,
-            config=types.GenerateContentConfig(system_instruction=system, temperature=0, max_output_tokens=200))
-        return r.text
+        r = self.client.chat.completions.create(
+            model=self.a.model, temperature=0, max_tokens=200, response_format={"type": "json_object"},
+            messages=[{"role": "system", "content": system}, {"role": "user", "content": user}])
+        return r.choices[0].message.content
 
 def mock_reply(system, user):
     """crude heuristic so the pipeline can be tested without a model"""
@@ -175,8 +174,10 @@ def main():
     ap.add_argument("--results", default=str(Path(__file__).resolve().parents[1] / "results_sampling"))
     ap.add_argument("--atoms", type=int, nargs="+", default=[56, 155, 68, 42, 54, 184])
     ap.add_argument("--judge", nargs="+", default=["collapse", "effect"], choices=["collapse", "effect"])
-    ap.add_argument("--backend", default="gemini", choices=["gemini", "mock"])
-    ap.add_argument("--model", default="gemini-2.5-flash")
+    ap.add_argument("--backend", default="openai", choices=["openai", "mock"])
+    ap.add_argument("--model", default="qwen2.5:7b")
+    ap.add_argument("--base-url", default="http://localhost:11434/v1", help="OpenAI-compatible server (Ollama default)")
+    ap.add_argument("--timeout", type=float, default=120, help="seconds per request")
     ap.add_argument("--cfg-dir", default=str(Path(__file__).resolve().parents[1]), help="folder that contains atoms_cfg.py (default: alpha_study)")
     ap.add_argument("--out", default=str(Path(__file__).resolve().parents[1] / "judge_sampling"))
     ap.add_argument("--workers", type=int, default=8)
@@ -203,7 +204,7 @@ def main():
           f"{len(done)} already done")
     if a.dry_run:
         return
-    backend = Backend(a); lock = threading.Lock(); n = 0
+    backend = Backend(a); lock = threading.Lock(); n = n_err = 0; t0 = time.time()
     with open(path, "a") as f, cf.ThreadPoolExecutor(a.workers) as ex:
         futs = {ex.submit(judge_one, backend, j): j for j in jobs}
         for fu in cf.as_completed(futs):
@@ -212,9 +213,12 @@ def main():
             rec.update(fu.result())
             with lock:
                 f.write(json.dumps(rec, ensure_ascii=False) + "\n"); f.flush(); n += 1
+                n_err += "error" in rec
                 if n % 200 == 0:
-                    print(f"  {n}/{len(jobs)}", flush=True)
-    print("done ->", path)
+                    print(f"  {n}/{len(jobs)}  ({time.time() - t0:.0f}s, {n_err} errors)", flush=True)
+    dt, n_calls = time.time() - t0, len(jobs) - n_auto
+    print(f"done -> {path}  {dt:.0f}s for {n_calls} calls ({dt / max(n_calls, 1):.2f}s/call wall, "
+          f"{a.workers} workers), {n_err} errors")
 
 if __name__ == "__main__":
     main()
