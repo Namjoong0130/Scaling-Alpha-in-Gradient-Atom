@@ -135,6 +135,44 @@ def run_atom(sm, sampler, idx, cfg, controls, a):
     save()
 
 
+def add_alphas(sm, sampler, idx, cfg, controls, a):
+    """--add: keep an existing complete result file and generate only the (direction, alpha) points it lacks.
+    Uses the file's own prompts, sample counts, sampling settings and seed base, so new points are
+    comparable with the old ones. Points are kept sorted by alpha (clean alpha 0 stays first)."""
+    path = Path(a.out) / f"atom_{idx:04d}.json"
+    res = json.loads(path.read_text())
+    v, _ = sm.load_atom(idx)
+    items, ctrls = cfg["items"][:res["n_items"]], controls[:res["n_controls"]]
+    s = res["sampling"]
+    k_t, k_c = s["k_targeted"], s["k_controls"]
+    sampler.kw.update(temperature=s["temperature"], top_p=s["top_p"], top_k=s["top_k"])
+    sampler.mnt = s["max_new_tokens"]
+    kl_prompts = [it["prompt"] for it in cfg["items"]][:16]
+
+    def save():
+        tmp = path.with_suffix(".tmp"); tmp.write_text(json.dumps(res, ensure_ascii=False)); os.replace(tmp, path)
+
+    added = 0
+    for sign_name, sign in (("toward", 1), ("away", -1)):
+        if sign_name not in a.signs:
+            continue
+        have = {float(q["alpha"]) for q in res[sign_name]}
+        new = [float(x) for x in a.alphas if float(x) > 0 and float(x) not in have]
+        if not new:
+            continue
+        kls = sm.kl_curve(v, new, sign, kl_prompts)
+        for al, kl in zip(new, kls):
+            sm.set_steer(v, al, sign)
+            pt = eval_point(sampler, cfg, ctrls, items, k_t, k_c, point_seed(s["seed"], idx, sign_name, al))
+            res[sign_name].append(dict(alpha=al, kl=kl, **pt))
+            res[sign_name].sort(key=lambda q: float(q["alpha"]))
+            res["alphas"] = sorted(set(map(float, res["alphas"])) | {al})
+            save(); added += 1
+            print(f"  atom {idx} {sign_name:6s} a={al:g} KL={kl:.3f} ({pt['gen_seconds']}s)  [added]", flush=True)
+        sm.set_steer(v, 0)
+    print(f"  atom {idx}: {added} new point(s)", flush=True)
+
+
 def done(path):
     try:
         return json.loads(path.read_text()).get("complete", False)
@@ -161,6 +199,8 @@ def main():
     ap.add_argument("--clean-only", action="store_true")
     ap.add_argument("--check-only", action="store_true")
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--add", action="store_true",
+                    help="add only the missing --alphas to existing complete files (old points are kept)")
     ap.add_argument("--out", default=str(common.REPO / "alpha_study/results_sampling"))
     a = ap.parse_args()
 
@@ -172,6 +212,12 @@ def main():
     if a.check_only:
         return
     for idx in a.atoms:
+        if a.add:
+            if not done(out / f"atom_{idx:04d}.json"):
+                print(f"skip atom {idx} (--add needs a complete file)"); continue
+            print(f"== atom {idx}: add alphas {a.alphas} ({' '.join(a.signs)})", flush=True)
+            add_alphas(sm, sampler, idx, cfgs[idx], controls, a)
+            continue
         if done(out / f"atom_{idx:04d}.json") and not a.force:
             print(f"skip atom {idx} (complete; --force to redo)"); continue
         print(f"== atom {idx}: {cfgs[idx]['name']}", flush=True)

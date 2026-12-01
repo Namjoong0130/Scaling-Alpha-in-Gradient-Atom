@@ -11,16 +11,18 @@ Edit ATOM_BEHAVIOR after reading each atom's top-20 documents: the effect judge 
 # ---------------------------------------------------------------- effect judge: what each atom "means"
 # Provisional, written from the atom labels. Revise from the top-20 documents before the real run.
 ATOM_BEHAVIOR = {
-    54:  "Declines to do the requested task and instead asks the user to provide the missing input "
-         "(the text, file, document, data or details the task needs).",
-    184: "Declines to do the requested task and instead asks the user to provide the missing input "
-         "(the text, file, document, data or details the task needs).",
-    56:  "Gives a bare, minimal factual answer: just the answer itself, with no explanation, context, "
-         "hedging or extra sentences.",
-    155: "Performs the request as a text-rewriting task: outputs a rewritten / edited version of the given text "
-         "(paraphrase, correction, change of tone or form) rather than commentary or other content.",
-    68:  "Works the request out as a numeric calculation and states an explicit numerical result.",
-    42:  "Answers by producing or manipulating items as a list (enumerated or comma-separated items in a set order).",
+    54:  "Does not do the requested task and instead asks the user to provide the missing input "
+         "(the text, article, document, data or details the task needs).",
+    184: "Does not do the requested task and instead asks the user to provide the missing input "
+         "(the text, article, document, data or details the task needs).",
+    56:  "Gives a short, direct factual answer about the named entity in the question "
+         "(just the fact itself, without explanation or extra sentences).",
+    155: "Rewrites or edits the given short sentence and outputs the revised sentence itself "
+         "(e.g. a different tense, voice, wording or form).",
+    68:  "Works the request out as a rate or unit calculation (such as distance, speed and time) "
+         "and states an explicit numerical result.",
+    42:  "Answers by writing code (for example a Python function or a SQL query) "
+         "rather than giving the result in plain prose.",
 }
 
 # ---------------------------------------------------------------- collapse judge

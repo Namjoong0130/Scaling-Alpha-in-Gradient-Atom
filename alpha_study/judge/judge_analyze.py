@@ -67,7 +67,9 @@ def main():
         len0 = np.mean([len(x) for s in cs_c for x in s])
 
         # ---- null reference
-        cc = by.get(("collapse", "control", atom, "toward", None, 0.0), [])
+        # collapse null: the control prompts and the clean model are the same for every atom, so the
+        # clean-vs-clean collapse judgments of ALL atoms are pooled into one shared reference interval
+        cc = [r for at in a.atoms for r in by.get(("collapse", "control", at, "toward", None, 0.0), [])]
         ce = by.get(("effect", "targeted", atom, "toward", None, 0.0), [])
         def null(judge, alpha):
             if judge == "collapse" and cc:
