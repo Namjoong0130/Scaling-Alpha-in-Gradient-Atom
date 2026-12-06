@@ -2,8 +2,11 @@
 
   PYTHONPATH=$PWD/src python alpha_study/make_vectors.py --atoms 68 42 54 184
 Writes results/steering_vectors/atom_XXXX.pt (same format as the authors'). Prints norm per atom.
+Phase 3: --res points at another dictionary (e.g. ~/nj/gradient_atoms/results_5000) and STEER_DIR at a new folder:
+  STEER_DIR=~/nj/gradient_atoms/results_5000/steering_vectors python alpha_study/make_vectors.py       --res ~/nj/gradient_atoms/results_5000 --factors <EK-FAC factors dir> --atoms 349 62 ...
 """
 import argparse, json, os
+from pathlib import Path
 import torch
 from gradient_atoms.projection import load_ekfac_eigen, unproject_atom
 import common
@@ -17,9 +20,10 @@ def main():
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--factors", default=FACTORS)
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--res", default=str(common.REPO / "results"), help="folder with atoms.pt + atom_characterisations.json")
     a = ap.parse_args()
 
-    res = common.REPO / "results"
+    res = Path(a.res).expanduser()
     data = torch.load(res / "atoms.pt", weights_only=False)
     D = data["dictionary"].numpy()
     module_info = data["module_info"]

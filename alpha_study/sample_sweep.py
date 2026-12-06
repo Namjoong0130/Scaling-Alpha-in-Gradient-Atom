@@ -20,6 +20,10 @@ Output <out>/atom_XXXX.json:
            behavior, accuracy, ctrl_mean_len, ... (old rule-based metrics, kept only for reference), seed}
 The file is rewritten after every point and gets complete=true at the end; complete atoms are skipped
 (unless --force), an interrupted atom is regenerated from the start.
+
+Phase 3 options (off by default, so earlier stages behave exactly as before):
+  --kl-control   also store kl_control per point: common.kl_curve on the first 16 CONTROL prompts (criterion 3)
+  --plan F.json  with --add: {"<atom>": {"toward": [alphas], "away": [alphas]}} instead of --atoms/--alphas/--signs
 """
 from __future__ import annotations
 import argparse, hashlib, json, math, os, time
@@ -111,9 +115,12 @@ def run_atom(sm, sampler, idx, cfg, controls, a):
         if not alphas or sign_name not in a.signs:
             continue
         kls = sm.kl_curve(v, alphas, sign, kl_prompts)
-        for al, kl in zip(alphas, kls):
+        klc = sm.kl_curve(v, alphas, sign, ctrls[:16]) if a.kl_control else None
+        for n_al, (al, kl) in enumerate(zip(alphas, kls)):
             sm.set_steer(v, al, sign)
             p = eval_point(sampler, cfg, ctrls, items, k_t, k_c, point_seed(a.seed, idx, sign_name, al))
+            if klc is not None:
+                p["kl_control"] = klc[n_al]
             res[sign_name].append(dict(alpha=al, kl=kl, **p)); save()
             print(f"  atom {idx} {sign_name:6s} a={al:g} KL={kl:.3f} ({p['gen_seconds']}s)", flush=True)
         sm.set_steer(v, 0)
@@ -157,13 +164,17 @@ def add_alphas(sm, sampler, idx, cfg, controls, a):
         if sign_name not in a.signs:
             continue
         have = {float(q["alpha"]) for q in res[sign_name]}
-        new = [float(x) for x in a.alphas if float(x) > 0 and float(x) not in have]
+        want = a.alphas if a.plan is None else a.plan.get(str(idx), {}).get(sign_name, [])
+        new = [float(x) for x in want if float(x) > 0 and float(x) not in have]
         if not new:
             continue
         kls = sm.kl_curve(v, new, sign, kl_prompts)
-        for al, kl in zip(new, kls):
+        klc = sm.kl_curve(v, new, sign, ctrls[:16]) if a.kl_control else None
+        for n_al, (al, kl) in enumerate(zip(new, kls)):
             sm.set_steer(v, al, sign)
             pt = eval_point(sampler, cfg, ctrls, items, k_t, k_c, point_seed(s["seed"], idx, sign_name, al))
+            if klc is not None:
+                pt["kl_control"] = klc[n_al]
             res[sign_name].append(dict(alpha=al, kl=kl, **pt))
             res[sign_name].sort(key=lambda q: float(q["alpha"]))
             res["alphas"] = sorted(set(map(float, res["alphas"])) | {al})
@@ -202,7 +213,12 @@ def main():
     ap.add_argument("--add", action="store_true",
                     help="add only the missing --alphas to existing complete files (old points are kept)")
     ap.add_argument("--out", default=str(common.REPO / "alpha_study/results_sampling"))
+    ap.add_argument("--kl-control", action="store_true", help="also store KL on the control prompts (kl_control)")
+    ap.add_argument("--plan", default=None, help="with --add: JSON {atom: {sign: [alphas]}}")
     a = ap.parse_args()
+    if a.plan is not None:
+        a.plan = json.loads(Path(a.plan).read_text())
+        a.atoms = [int(k) for k in a.plan]
 
     controls, cfgs = atoms_cfg.build(40)
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
@@ -215,7 +231,8 @@ def main():
         if a.add:
             if not done(out / f"atom_{idx:04d}.json"):
                 print(f"skip atom {idx} (--add needs a complete file)"); continue
-            print(f"== atom {idx}: add alphas {a.alphas} ({' '.join(a.signs)})", flush=True)
+            what = a.plan[str(idx)] if a.plan is not None else f"{a.alphas} ({' '.join(a.signs)})"
+            print(f"== atom {idx}: add alphas {what}", flush=True)
             add_alphas(sm, sampler, idx, cfgs[idx], controls, a)
             continue
         if done(out / f"atom_{idx:04d}.json") and not a.force:

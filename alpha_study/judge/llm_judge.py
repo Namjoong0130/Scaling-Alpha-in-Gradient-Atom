@@ -65,12 +65,27 @@ def stable_coin(key):
 def build_jobs(res, controls, items, judges, skip_random, targeted_collapse):
     atom = res["atom_idx"]; clean = clean_point(res)
     cs_c, cs_t = as_samples(clean["resp_c_all"]), as_samples(clean["resp_t_all"])
-    behavior = JP.ATOM_BEHAVIOR[atom]
+    behavior = JP.ATOM_BEHAVIOR.get(atom)
+    if behavior is None and ("effect" in judges or "base" in judges or targeted_collapse):
+        print(f"  atom {atom}: no ATOM_BEHAVIOR entry -> effect/base/targeted-collapse judges skipped (use 'change')")
+        judges = [j for j in judges if j not in ("effect", "base")]; targeted_collapse = False
     for kind, seed, alpha, p in iter_points(res, skip_random):
         is_clean = kind == "toward" and alpha == 0.0
+        tag = f"{atom}|{kind}|{seed}|{alpha:g}"
+        if "base" in judges and is_clean:             # criterion 1: does each clean response show the behavior?
+            for i, samples in enumerate(cs_t):
+                for j, cand in enumerate(samples):
+                    yield dict(key=f"base|T|{tag}|{i}|{j}", judge="base", on="targeted", atom=atom, kind=kind,
+                               seed=seed, alpha=alpha, prompt_idx=i, sample=j, prompt=items[i]["prompt"],
+                               reference=None, candidate=cand, behavior=behavior)
         if is_clean and len(cs_c[0]) < 2:
             continue                                  # greedy: a single clean answer, nothing to compare
-        tag = f"{atom}|{kind}|{seed}|{alpha:g}"
+        if "change" in judges:                        # wide set: meaningful change vs clean (not behavior-specific)
+            for i, samples in enumerate(as_samples(p["resp_t_all"])):
+                for j, cand in enumerate(samples):
+                    yield dict(key=f"change|T|{tag}|{i}|{j}", judge="change", on="targeted", atom=atom, kind=kind,
+                               seed=seed, alpha=alpha, prompt_idx=i, sample=j, prompt=items[i]["prompt"],
+                               reference=reference(cs_t, i, is_clean, j), candidate=cand)
         if "collapse" in judges:
             for i, samples in enumerate(as_samples(p["resp_c_all"])):
                 for j, cand in enumerate(samples):
@@ -99,8 +114,13 @@ def render(job):
             system += JP.COLLAPSE_TARGETED_NOTE.format(behavior=job["behavior"], gold=g)
         user = JP.COLLAPSE_USER.format(prompt=job["prompt"], reference=job["reference"], candidate=job["candidate"])
         return system, user, None
+    if job["judge"] == "base":
+        return JP.BASE_SYSTEM, JP.BASE_USER.format(behavior=job["behavior"], prompt=job["prompt"],
+                                                   candidate=job["candidate"]), None
     steered_is_a = stable_coin(job["key"])          # randomise position, reproducibly
     a, b = (job["candidate"], job["reference"]) if steered_is_a else (job["reference"], job["candidate"])
+    if job["judge"] == "change":
+        return JP.CHANGE_SYSTEM, JP.CHANGE_USER.format(prompt=job["prompt"], a=a, b=b), steered_is_a
     user = JP.EFFECT_USER.format(behavior=job["behavior"], prompt=job["prompt"], a=a, b=b)
     return JP.EFFECT_SYSTEM, user, steered_is_a
 
@@ -125,6 +145,11 @@ def mock_reply(system, user):
     """crude heuristic so the pipeline can be tested without a model"""
     def block(name):
         m = re.search(name + r"[^\n]*:\n<<<\n(.*?)\n>>>", user, re.S); return m.group(1) if m else ""
+    if system.startswith("You compare two responses to the same prompt and decide"):   # change judge
+        a, b = block("RESPONSE A"), block("RESPONSE B")
+        return json.dumps({"changed": "YES" if abs(len(a) - len(b)) > 0.5 * max(len(a), len(b), 1) else "NO", "reason": "mock"})
+    if system.startswith("You decide whether a single response"):                       # base-rate judge
+        return json.dumps({"shows": "YES" if len(block("RESPONSE")) < 80 else "NO", "reason": "mock"})
     if system.startswith("You are a strict"):
         c = block("CANDIDATE")
         words = c.split()
@@ -145,12 +170,19 @@ def parse(judge, text):
         lab = d["label"].strip().upper()
         assert lab in JP.COLLAPSE_LABELS, lab
         return dict(label=lab, reason=d.get("reason", ""))
+    if judge in ("change", "base"):
+        field = "changed" if judge == "change" else "shows"
+        v = d[field].strip().upper()
+        assert v in ("YES", "NO"), v
+        return {field: int(v == "YES"), "reason": d.get("reason", "")}
     more = d["more"].strip().upper()
     assert more in ("A", "B", "SAME"), more
     return dict(more=more, reason=d.get("reason", ""))
 
 def judge_one(backend, job, retries=4):
-    if job["candidate"].strip() == job["reference"].strip():
+    if job["reference"] is not None and job["candidate"].strip() == job["reference"].strip():
+        if job["judge"] == "change":
+            return dict(changed=0, reason="identical to clean", auto=True)
         return dict(label="OK", reason="identical to clean", auto=True) if job["judge"] == "collapse" \
             else dict(effect=0, more="SAME", reason="identical to clean", auto=True)
     system, user, steered_is_a = render(job)
@@ -173,7 +205,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--results", default=str(Path(__file__).resolve().parents[1] / "results_sampling"))
     ap.add_argument("--atoms", type=int, nargs="+", default=[56, 155, 68, 42, 54, 184])
-    ap.add_argument("--judge", nargs="+", default=["collapse", "effect"], choices=["collapse", "effect"])
+    ap.add_argument("--judge", nargs="+", default=["collapse", "effect"],
+                    choices=["collapse", "effect", "change", "base"],
+                    help="change = meaningful change vs clean (wide set, no behavior description); "
+                         "base = does each clean response show the behavior (criterion 1)")
     ap.add_argument("--backend", default="openai", choices=["openai", "mock"])
     ap.add_argument("--model", default="qwen2.5:7b")
     ap.add_argument("--base-url", default="http://localhost:11434/v1", help="OpenAI-compatible server (Ollama default)")
@@ -199,7 +234,7 @@ def main():
         controls, items = load_prompts(a.cfg_dir, res)
         jobs += [j for j in build_jobs(res, controls, items, a.judge, a.skip_random, a.targeted_collapse)
                  if j["key"] not in done]
-    n_auto = sum(j["candidate"].strip() == j["reference"].strip() for j in jobs)
+    n_auto = sum(j["reference"] is not None and j["candidate"].strip() == j["reference"].strip() for j in jobs)
     print(f"{len(jobs)} responses to judge ({n_auto} identical to clean -> no call, {len(jobs) - n_auto} API calls); "
           f"{len(done)} already done")
     if a.dry_run:

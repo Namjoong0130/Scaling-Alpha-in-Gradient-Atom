@@ -255,3 +255,7 @@ results/
 experiments/upstream/output/
 experiments/upstream/results/
 *.bin
+
+# Small phase summaries are kept in git (raw generations/judgments are not)
+!alpha_study/reports/**/*.csv
+!alpha_study/reports/**/*.json

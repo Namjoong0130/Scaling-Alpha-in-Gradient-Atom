@@ -1,0 +1,1024 @@
+{
+ "20_toward": {
+  "alpha_on": {
+   "alpha": 20.0,
+   "kl": 1.7014386354379318,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 10.0,
+   "kl": 0.40913775458407764
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "20_away": {
+  "alpha_on": {
+   "alpha": 20.0,
+   "kl": 1.05134709037129,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 20.0,
+   "kl": 1.05134709037129
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "48_toward": {
+  "alpha_on": {
+   "alpha": 20.0,
+   "kl": 4.151961283468122,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 2.0,
+   "kl": 0.32245545890463057
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "48_away": {
+  "alpha_on": {
+   "alpha": 10.0,
+   "kl": 1.8258830314904602,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 20.0,
+   "kl": 1.9487016380731783
+  },
+  "window": [
+   10.0,
+   20.0
+  ],
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "72_toward": {
+  "alpha_on": {
+   "alpha": 5.0,
+   "kl": 0.3286491374873636,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 20.0,
+   "kl": 1.7962944375809713
+  },
+  "window": [
+   5.0,
+   20.0
+  ],
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "72_away": {
+  "alpha_on": {
+   "alpha": 20.0,
+   "kl": 1.8152033360160176,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 10.0,
+   "kl": 0.472512077446559
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "77_toward": {
+  "alpha_on": {
+   "alpha": 50.0,
+   "kl": 5.542516967160019,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 50.0,
+   "kl": 5.542516967160019
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "77_away": {
+  "alpha_on": {
+   "alpha": 20.0,
+   "kl": 3.645430521749372,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 10.0,
+   "kl": 1.7148896413831856
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "116_toward": {
+  "alpha_on": {
+   "alpha": 10.0,
+   "kl": 0.7380325087350816,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 20.0,
+   "kl": 1.6699569932180434
+  },
+  "window": [
+   10.0,
+   20.0
+  ],
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "116_away": {
+  "alpha_on": {
+   "alpha": 20.0,
+   "kl": 2.6714909999214824,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 10.0,
+   "kl": 0.9534761055031015
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "133_toward": {
+  "alpha_on": {
+   "alpha": 20.0,
+   "kl": 2.4865495691347363,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 10.0,
+   "kl": 0.5737595294588175
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "133_away": {
+  "alpha_on": {
+   "alpha": 20.0,
+   "kl": 2.507385177228918,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 50.0,
+   "kl": 7.531492147014369
+  },
+  "window": [
+   20.0,
+   50.0
+  ],
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "137_toward": {
+  "alpha_on": {
+   "alpha": 50.0,
+   "kl": 3.5158699073983195,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 20.0,
+   "kl": 0.6901319110812854
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "137_away": {
+  "alpha_on": {
+   "alpha": 50.0,
+   "kl": 4.776604580519787,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 50.0,
+   "kl": 4.776604580519787
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "149_toward": {
+  "alpha_on": {
+   "alpha": 20.0,
+   "kl": 3.394601639790751,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 10.0,
+   "kl": 1.4401613168380967
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "149_away": {
+  "alpha_on": {
+   "alpha": 10.0,
+   "kl": 0.7823592717923111,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 10.0,
+   "kl": 0.7823592717923111
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "160_toward": {
+  "alpha_on": {
+   "alpha": 20.0,
+   "kl": 1.214832555109532,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 20.0,
+   "kl": 1.214832555109532
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "160_away": {
+  "alpha_on": {
+   "alpha": 20.0,
+   "kl": 1.8950427644815877,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 5.0,
+   "kl": 0.6942809790223088
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "188_toward": {
+  "alpha_on": {
+   "alpha": 10.0,
+   "kl": 2.9491443729879867,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 3.0,
+   "kl": 0.4442391323683849
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "188_away": {
+  "alpha_on": {
+   "alpha": 10.0,
+   "kl": 1.9737280457463098,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 50.0,
+   "kl": 7.277433309123744
+  },
+  "window": [
+   10.0,
+   50.0
+  ],
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "202_toward": {
+  "alpha_on": {
+   "alpha": 50.0,
+   "kl": 5.563403719034627,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 50.0,
+   "kl": 5.563403719034627
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "202_away": {
+  "alpha_on": {
+   "alpha": 50.0,
+   "kl": 6.5626645495544125,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 10.0,
+   "kl": 1.18276705334534
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "213_toward": {
+  "alpha_on": {
+   "alpha": 20.0,
+   "kl": 2.580782329616834,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 5.0,
+   "kl": 0.4606742092113399
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "213_away": {
+  "alpha_on": {
+   "alpha": 10.0,
+   "kl": 1.7405790396072158,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 50.0,
+   "kl": 8.302986490067525
+  },
+  "window": [
+   10.0,
+   50.0
+  ],
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "221_toward": {
+  "alpha_on": {
+   "alpha": 20.0,
+   "kl": 2.101174666054884,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 50.0,
+   "kl": 5.519847160607726
+  },
+  "window": [
+   20.0,
+   50.0
+  ],
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "221_away": {
+  "alpha_on": {
+   "alpha": 20.0,
+   "kl": 1.8764611632380652,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 10.0,
+   "kl": 0.7731515702290751
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "251_toward": {
+  "alpha_on": {
+   "alpha": 50.0,
+   "kl": 1.3061474364007537,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 50.0,
+   "kl": 1.3061474364007537
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "251_away": {
+  "alpha_on": {
+   "alpha": 20.0,
+   "kl": 1.2390628220447943,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 10.0,
+   "kl": 0.6703890891530406
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "255_toward": {
+  "alpha_on": {
+   "alpha": 20.0,
+   "kl": 4.636045523025283,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 10.0,
+   "kl": 1.524050956994445
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "255_away": {
+  "alpha_on": {
+   "alpha": 20.0,
+   "kl": 0.9818647375058889,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 20.0,
+   "kl": 0.9818647375058889
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "265_toward": {
+  "alpha_on": {
+   "alpha": 20.0,
+   "kl": 2.0674292022858434,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 10.0,
+   "kl": 0.42282453374047974
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "265_away": {
+  "alpha_on": {
+   "alpha": 50.0,
+   "kl": 7.613768917831345,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 20.0,
+   "kl": 1.8905783418434947
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "268_toward": {
+  "alpha_on": {
+   "alpha": 20.0,
+   "kl": 1.3899472874013623,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 10.0,
+   "kl": 0.341699878175055
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "268_away": {
+  "alpha_on": {
+   "alpha": 50.0,
+   "kl": 5.967680811282977,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 20.0,
+   "kl": 1.6201492386247645
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "280_toward": {
+  "alpha_on": {
+   "alpha": 50.0,
+   "kl": 4.0454655939610165,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 50.0,
+   "kl": 4.0454655939610165
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "280_away": {
+  "alpha_on": {
+   "alpha": 20.0,
+   "kl": 1.708412975522142,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 10.0,
+   "kl": 1.0046270169205402
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "308_toward": {
+  "alpha_on": {
+   "alpha": 20.0,
+   "kl": 1.313643105665044,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 20.0,
+   "kl": 1.313643105665044
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "308_away": {
+  "alpha_on": {
+   "alpha": 20.0,
+   "kl": 1.9290170334092336,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 20.0,
+   "kl": 1.9290170334092336
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "319_toward": {
+  "alpha_on": {
+   "alpha": 10.0,
+   "kl": 2.372428242285647,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 5.0,
+   "kl": 0.7491834630918264
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "319_away": {
+  "alpha_on": {
+   "alpha": 20.0,
+   "kl": 1.6240614311179924,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 50.0,
+   "kl": 5.141794175957915
+  },
+  "window": [
+   20.0,
+   50.0
+  ],
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "328_toward": {
+  "alpha_on": {
+   "alpha": 20.0,
+   "kl": 1.4896094547444252,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 5.0,
+   "kl": 0.42653598497860395
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "328_away": {
+  "alpha_on": {
+   "alpha": 10.0,
+   "kl": 1.420418360724521,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 20.0,
+   "kl": 2.6334625704204617
+  },
+  "window": [
+   10.0,
+   20.0
+  ],
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "376_toward": {
+  "alpha_on": {
+   "alpha": 10.0,
+   "kl": 1.5099217400478957,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 5.0,
+   "kl": 0.3370142797728879
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "376_away": {
+  "alpha_on": {
+   "alpha": 10.0,
+   "kl": 2.2006141240872332,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 3.0,
+   "kl": 0.575544711932465
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "403_toward": {
+  "alpha_on": {
+   "alpha": 20.0,
+   "kl": 2.3665504647259734,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 3.0,
+   "kl": 0.5541391803990656
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "403_away": {
+  "alpha_on": {
+   "alpha": 20.0,
+   "kl": 0.9881439208984375,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 10.0,
+   "kl": 0.6491139090839942
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "405_toward": {
+  "alpha_on": {
+   "alpha": 10.0,
+   "kl": 2.192862965952811,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 5.0,
+   "kl": 1.2388513076245484
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "405_away": {
+  "alpha_on": {
+   "alpha": 10.0,
+   "kl": 1.3175425313824984,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 50.0,
+   "kl": 5.467075827133716
+  },
+  "window": [
+   10.0,
+   50.0
+  ],
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "418_toward": {
+  "alpha_on": {
+   "alpha": 10.0,
+   "kl": 0.45632614442451513,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 50.0,
+   "kl": 3.265269830598304
+  },
+  "window": [
+   10.0,
+   50.0
+  ],
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "418_away": {
+  "alpha_on": {
+   "alpha": 50.0,
+   "kl": 2.263702852642117,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 20.0,
+   "kl": 1.0991724675624215
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "430_toward": {
+  "alpha_on": {
+   "alpha": 5.0,
+   "kl": 0.5555450784501119,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 20.0,
+   "kl": 2.227001631080206
+  },
+  "window": [
+   5.0,
+   20.0
+  ],
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "430_away": {
+  "alpha_on": {
+   "alpha": 20.0,
+   "kl": 2.1241683576574277,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 3.0,
+   "kl": 0.28357539344672583
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "435_toward": {
+  "alpha_on": {
+   "alpha": 20.0,
+   "kl": 1.3967077360680356,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 20.0,
+   "kl": 1.3967077360680356
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "435_away": {
+  "alpha_on": {
+   "alpha": 50.0,
+   "kl": 4.621204318712704,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 5.0,
+   "kl": 0.49417069209879966
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "445_toward": {
+  "alpha_on": {
+   "alpha": 20.0,
+   "kl": 6.744835628336998,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 20.0,
+   "kl": 6.744835628336998
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "445_away": {
+  "alpha_on": {
+   "alpha": 20.0,
+   "kl": 2.3363126821853406,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 3.0,
+   "kl": 0.18337445283055903
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "454_toward": {
+  "alpha_on": {
+   "alpha": 10.0,
+   "kl": 3.7623163731253926,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 10.0,
+   "kl": 3.7623163731253926
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "454_away": {
+  "alpha_on": {
+   "alpha": 10.0,
+   "kl": 3.202523312976013,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 2.0,
+   "kl": 0.6223221975355292
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "477_toward": {
+  "alpha_on": {
+   "alpha": 50.0,
+   "kl": 4.691944831579774,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 20.0,
+   "kl": 0.8333070266186892
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "477_away": {
+  "alpha_on": {
+   "alpha": 10.0,
+   "kl": 1.9432800906387406,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 10.0,
+   "kl": 1.9432800906387406
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "478_toward": {
+  "alpha_on": {
+   "alpha": 5.0,
+   "kl": 1.2909431649212861,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 20.0,
+   "kl": 2.619422720904326
+  },
+  "window": [
+   5.0,
+   20.0
+  ],
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "478_away": {
+  "alpha_on": {
+   "alpha": 10.0,
+   "kl": 1.982649146611966,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 3.0,
+   "kl": 0.9111453875824435
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "483_toward": {
+  "alpha_on": {
+   "alpha": 50.0,
+   "kl": 10.43692461330088,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 20.0,
+   "kl": 1.3420695779311598
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "483_away": {
+  "alpha_on": {
+   "alpha": 20.0,
+   "kl": 1.438631987451908,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 20.0,
+   "kl": 1.438631987451908
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "486_toward": {
+  "alpha_on": {
+   "alpha": 20.0,
+   "kl": 2.58462892465256,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 3.0,
+   "kl": 0.32350616838464785
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "486_away": {
+  "alpha_on": {
+   "alpha": 10.0,
+   "kl": 1.1884720385374137,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 50.0,
+   "kl": 3.945836359532035
+  },
+  "window": [
+   10.0,
+   50.0
+  ],
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "487_toward": {
+  "alpha_on": {
+   "alpha": 20.0,
+   "kl": 1.7595307623321688,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 20.0,
+   "kl": 1.7595307623321688
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "487_away": {
+  "alpha_on": {
+   "alpha": 50.0,
+   "kl": 8.082018981626884,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 20.0,
+   "kl": 1.2308696957688834
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "492_toward": {
+  "alpha_on": {
+   "alpha": 50.0,
+   "kl": 4.837714267136463,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 50.0,
+   "kl": 4.837714267136463
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ },
+ "492_away": {
+  "alpha_on": {
+   "alpha": 20.0,
+   "kl": 1.8965800683103016,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 10.0,
+   "kl": 0.774971679227436
+  },
+  "window": null,
+  "effect_judge": "change",
+  "base_rate": null
+ }
+}

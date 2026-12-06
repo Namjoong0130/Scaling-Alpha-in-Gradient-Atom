@@ -13,6 +13,13 @@ Definitions (same rule for every atom):
   alpha_collapse                 = first alpha whose collapse CI lies entirely above the null CI
   usable window                  = [alpha_on, alpha_collapse)
 Outputs in --judge-out: points.csv, summary.json, examples.md
+
+Phase 3 additions (default behaviour unchanged):
+  --effect-judge change  use the CHANGE judge (meaningful change vs clean, 1/0) as the effect statistic, for atoms
+                         without a behavior description (wide set). Onset = change CI above the clean-vs-clean
+                         change CI. Every row / summary entry carries effect_judge so the two kinds are never mixed.
+  base_rate              share of clean targeted responses that show the behavior (base judge), with bootstrap CI
+  kl_control             KL on control prompts per point, if the result file has it (sample_sweep --kl-control)
 """
 from __future__ import annotations
 import argparse, csv, json, sys
@@ -48,6 +55,8 @@ def main():
     ap.add_argument("--atoms", type=int, nargs="+", default=[56, 155, 68, 42, 54, 184])
     ap.add_argument("--cfg-dir", default=str(Path(__file__).resolve().parents[1]), help="folder that contains atoms_cfg.py (default: alpha_study)")
     ap.add_argument("--n-examples", type=int, default=3)
+    ap.add_argument("--effect-judge", default="effect", choices=["effect", "change"],
+                    help="effect: more/less of the atom behavior (+1/0/-1); change: meaningful change vs clean (1/0)")
     a = ap.parse_args()
     out = Path(a.judge_out)
     J = [json.loads(l) for l in open(out / "judgments.jsonl")]
@@ -57,7 +66,8 @@ def main():
         by[(r["judge"], r["on"], r["atom"], r["kind"], r["seed"], float(r["alpha"]))].append(r)
 
     collapse_v = lambda r: float(r["label"] != "OK")
-    effect_v = lambda r: float(r["effect"])
+    EJ = a.effect_judge
+    effect_v = (lambda r: float(r["effect"])) if EJ == "effect" else (lambda r: float(r["changed"]))
     rows, summary, md = [], {}, ["# Judge 예시 (자동 생성)\n"]
     for atom in a.atoms:
         res = json.loads((Path(a.results) / f"atom_{atom:04d}.json").read_text())
@@ -70,11 +80,13 @@ def main():
         # collapse null: the control prompts and the clean model are the same for every atom, so the
         # clean-vs-clean collapse judgments of ALL atoms are pooled into one shared reference interval
         cc = [r for at in a.atoms for r in by.get(("collapse", "control", at, "toward", None, 0.0), [])]
-        ce = by.get(("effect", "targeted", atom, "toward", None, 0.0), [])
+        ce = by.get((EJ, "targeted", atom, "toward", None, 0.0), [])
+        br = by.get(("base", "targeted", atom, "toward", None, 0.0), [])
+        base_rate = boot(per_prompt_means(br, lambda r: float(r["shows"]))) if br else None
         def null(judge, alpha):
             if judge == "collapse" and cc:
                 return "clean", boot(per_prompt_means(cc, collapse_v))
-            if judge == "effect" and ce:
+            if judge == EJ and ce:
                 return "clean", boot(per_prompt_means(ce, effect_v))
             on = "control" if judge == "collapse" else "targeted"
             rr = [r for (jg, o, at, k, s, al), v in by.items() if jg == judge and o == on and at == atom
@@ -90,15 +102,16 @@ def main():
             for al in alphas:
                 p = pts[(kind, al)]
                 cr = by.get(("collapse", "control", atom, kind, None, al), [])
-                er = by.get(("effect", "targeted", atom, kind, None, al), [])
+                er = by.get((EJ, "targeted", atom, kind, None, al), [])
                 c = boot(per_prompt_means(cr, collapse_v)) if cr else (np.nan,) * 3
                 e = boot(per_prompt_means(er, effect_v)) if er else (np.nan,) * 3
                 nc_mode, nc = null("collapse", al)
-                ne_mode, ne = null("effect", al)
+                ne_mode, ne = null(EJ, al)
                 lab = defaultdict(int)
                 for r in cr: lab[r["label"]] += 1
                 lens = [len(x) for s in as_samples(p["resp_c_all"]) for x in s]
-                row = dict(atom=atom, kind=kind, alpha=al, kl=p.get("kl"), len_ratio=float(np.mean(lens) / len0),
+                row = dict(atom=atom, kind=kind, alpha=al, kl=p.get("kl"), kl_control=p.get("kl_control"),
+                           effect_judge=EJ, len_ratio=float(np.mean(lens) / len0),
                            effect=e[0], effect_lo=e[1], effect_hi=e[2], null_effect_lo=ne[1], null_effect_hi=ne[2],
                            collapse=c[0], collapse_lo=c[1], collapse_hi=c[2], null_collapse_hi=nc[2],
                            null_mode=f"{ne_mode}/{nc_mode}", n_collapse=len(cr), n_effect=len(er),
@@ -111,10 +124,11 @@ def main():
             win = None
             if on and (col is None or on["alpha"] < col["alpha"]):
                 win = [on["alpha"], col["alpha"] if col else None]
-            summary[f"{atom}_{kind}"] = dict(alpha_on=on, alpha_collapse=col, window=win)
+            summary[f"{atom}_{kind}"] = dict(alpha_on=on, alpha_collapse=col, window=win, effect_judge=EJ,
+                                             base_rate=base_rate)
 
             # ---- examples for reading
-            md.append(f"\n## atom {atom} · {kind}\n")
+            md.append(f"\n## atom {atom} · {kind}" + (" · [change judge]" if EJ == "change" else "") + "\n")
             md.append(f"- 효과 시작: {on}  \n- 붕괴 시작: {col}  \n- 사용 가능 구간: {win}\n")
             def show(title, al, recs, prompts, cs, resp_key, pick):
                 seen, keep = set(), []
@@ -129,6 +143,8 @@ def main():
                     i, j = r["prompt_idx"], r["sample"]
                     ref = reference(cs, i, False, j)
                     verdict = (f"{r['label']} ({JP.COLLAPSE_LABELS[r['label']]})" if "label" in r
+                               else {1: "1 (clean과 의미 있게 달라짐) [change judge]", 0: "0 (같음) [change judge]"}[r["changed"]]
+                               if "changed" in r
                                else {1: "+1 (행동이 더 보임)", -1: "-1 (행동이 덜 보임)", 0: "0 (같음)"}[r["effect"]])
                     md.append(f"- **판정**: {verdict} — {r['reason']}\n"
                               f"  - 질문: {prompts[i][:300]!r}\n  - clean: {ref[:400]!r}\n"
@@ -137,8 +153,9 @@ def main():
                 show("붕괴로 판정된 응답", col["alpha"], by[("collapse", "control", atom, kind, None, col["alpha"])],
                      controls, cs_c, "resp_c_all", lambda r: r["label"] != "OK")
             if on:
-                show("효과로 판정된 응답", on["alpha"], by[("effect", "targeted", atom, kind, None, on["alpha"])],
-                     [it["prompt"] for it in items], cs_t, "resp_t_all", lambda r: r["effect"] != 0)
+                show("효과로 판정된 응답" + (" [change judge]" if EJ == "change" else ""), on["alpha"],
+                     by[(EJ, "targeted", atom, kind, None, on["alpha"])],
+                     [it["prompt"] for it in items], cs_t, "resp_t_all", lambda r: effect_v(r) != 0)
             long_ok = [r for r in per if r["len_ratio"] >= 1.25]
             if long_ok:
                 al = long_ok[0]["alpha"]

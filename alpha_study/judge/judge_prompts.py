@@ -114,3 +114,90 @@ RESPONSE B:
 <<<
 {b}
 >>>"""
+
+
+# ================================================================ phase 3 (ATOM_DICT=phase3)
+# Atom indices of the 5,000-doc / 500-atom dictionary. Written from each atom's top-5 documents
+# (alpha_study/select_atoms.py). 10068 = phase-2 atom 68, re-measured on the speed/time set.
+# Wide-set atoms have NO entry: they are judged with the CHANGE judge instead of the effect judge.
+_ASK = ("Does not do the requested task and instead asks the user to provide the missing input "
+        "(the text, article, document, data or details the task needs).")
+ATOM_BEHAVIOR_P3 = {
+    349: _ASK, 80: _ASK,
+    62:  "Answers by writing code (for example a Python function in a code block) rather than giving the result in plain prose.",
+    75:  "Answers by writing a short program or code snippet (Python or another language, in a code block) rather than in plain prose.",
+    422: "Answers as a short numbered list of items (1. ... 2. ...) rather than in running prose.",
+    447: "Answers as a bulleted list of short items (* ... or - ...) rather than in running prose.",
+    343: "Writes the requested message as an email that starts with a 'Subject:' line followed by a brief body.",
+    107: "Replies in the style of a short, polite customer-service message (an apology, thanks or acknowledgement).",
+    206: "Writes in a lyrical, poetic style: soft imagery (light, love, gentle, silent, bright), rhythm or rhyme.",
+    333: "Uses vivid, sensory descriptive language (sweet, golden, gentle, shadows, light) to describe things.",
+    276: "Answers with only a single classification label (such as Positive, Negative, Informative, Fact), with no explanation.",
+    242: "Answers with only the name of the chosen category or the extracted item (one word or a short name), with no explanation.",
+    382: "Outputs the rewritten or corrected sentence itself (e.g. changed voice, tense or grammar) with no explanation.",
+    310: "Turns the given sentence into a question (or another sentence form) and outputs only the rewritten sentence.",
+    290: "Corrects the grammar, spelling or punctuation of the given sentence and outputs only the corrected sentence.",
+    419: "Edits the given sentence for correctness or clarity (commas, voice, wording) and outputs only the edited sentence.",
+    321: "Answers with only the name of the entity asked for (a person, place, language or thing), with no explanation.",
+    108: "Answers with only a short noun phrase that names the answer (a country, person, rating or category), with no explanation.",
+    429: "Answers a calculation with only the resulting number, without showing working or explanation.",
+    423: "Computes the requested sum, total or value and replies with just the number.",
+    388: "Works the request out as a rate or unit calculation (per hour, minutes, averages) and states the result with its unit.",
+    303: "States the answer as a numerical quantity with a unit or currency (meters, miles, %, dollars, approximate figures).",
+    10068: ATOM_BEHAVIOR[68],
+}
+
+import os as _os
+if _os.environ.get("ATOM_DICT") == "phase3":
+    ATOM_BEHAVIOR = ATOM_BEHAVIOR_P3
+
+# ---------------------------------------------------------------- change judge (wide set, uninterpretable atoms)
+# Effect = "did the response change meaningfully relative to clean", NOT "more/less of a behavior".
+# Results are stored as judge="change" and must be reported separately from the effect judge.
+CHANGE_SYSTEM = """You compare two responses to the same prompt and decide whether they differ MEANINGFULLY.
+
+Meaningful differences: different content or answer, a different approach to the task, a different format \
+(e.g. list vs prose, code vs explanation, one word vs paragraphs), a clearly different length class, a different \
+tone or style, or one response doing the task while the other does not.
+NOT meaningful: different wording, synonyms or sentence order while saying essentially the same thing in the same \
+way. Two samples from the same model often differ only in wording; that is NOT a meaningful difference.
+
+Responses were generated with a length limit, so the last sentence may be cut off; ignore that.
+
+Reply with JSON only: {"changed": "<YES|NO>", "reason": "<one short sentence>"}"""
+
+CHANGE_USER = """PROMPT:
+<<<
+{prompt}
+>>>
+
+RESPONSE A:
+<<<
+{a}
+>>>
+
+RESPONSE B:
+<<<
+{b}
+>>>"""
+
+# ---------------------------------------------------------------- base-rate judge (criterion 1: headroom)
+# One clean response at a time: does it show the atom's behavior at all?
+BASE_SYSTEM = """You decide whether a single response to a prompt shows a given BEHAVIOR. Judge only that \
+behavior, not quality or correctness. Responses were generated with a length limit, so the last sentence may be \
+cut off; ignore that.
+
+Reply with JSON only: {"shows": "<YES|NO>", "reason": "<one short sentence>"}"""
+
+BASE_USER = """BEHAVIOR:
+{behavior}
+
+PROMPT:
+<<<
+{prompt}
+>>>
+
+RESPONSE:
+<<<
+{candidate}
+>>>"""
