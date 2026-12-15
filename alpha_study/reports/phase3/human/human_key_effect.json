@@ -1,0 +1,352 @@
+[
+ {
+  "id": 0,
+  "key": "effect|T|303|away|None|5|13|0",
+  "judge": "SAME",
+  "effect": 0,
+  "steered_is_a": false
+ },
+ {
+  "id": 1,
+  "key": "effect|T|303|away|None|1.5|17|0",
+  "judge": "A",
+  "effect": 1,
+  "steered_is_a": true
+ },
+ {
+  "id": 2,
+  "key": "effect|T|422|toward|None|50|5|1",
+  "judge": "A",
+  "effect": -1,
+  "steered_is_a": false
+ },
+ {
+  "id": 3,
+  "key": "effect|T|276|away|None|3|3|3",
+  "judge": "SAME",
+  "effect": 0,
+  "steered_is_a": false
+ },
+ {
+  "id": 4,
+  "key": "effect|T|333|away|None|0.3|3|1",
+  "judge": "A",
+  "effect": 1,
+  "steered_is_a": true
+ },
+ {
+  "id": 5,
+  "key": "effect|T|107|away|None|30|1|0",
+  "judge": "B",
+  "effect": 1,
+  "steered_is_a": false
+ },
+ {
+  "id": 6,
+  "key": "effect|T|276|toward|None|4.69|18|3",
+  "judge": "SAME",
+  "effect": 0,
+  "steered_is_a": false
+ },
+ {
+  "id": 7,
+  "key": "effect|T|80|toward|None|0.1|5|1",
+  "judge": "A",
+  "effect": 1,
+  "steered_is_a": true
+ },
+ {
+  "id": 8,
+  "key": "effect|T|333|toward|None|1|12|2",
+  "judge": "B",
+  "effect": -1,
+  "steered_is_a": true
+ },
+ {
+  "id": 9,
+  "key": "effect|T|333|toward|None|3.75|17|0",
+  "judge": "SAME",
+  "effect": 0,
+  "steered_is_a": true
+ },
+ {
+  "id": 10,
+  "key": "effect|T|80|toward|None|20|3|0",
+  "judge": "B",
+  "effect": -1,
+  "steered_is_a": true
+ },
+ {
+  "id": 11,
+  "key": "effect|T|343|away|None|3|2|4",
+  "judge": "A",
+  "effect": 1,
+  "steered_is_a": true
+ },
+ {
+  "id": 12,
+  "key": "effect|T|10068|toward|None|30|6|0",
+  "judge": "A",
+  "effect": -1,
+  "steered_is_a": false
+ },
+ {
+  "id": 13,
+  "key": "effect|T|333|away|None|18.8|2|3",
+  "judge": "A",
+  "effect": 1,
+  "steered_is_a": true
+ },
+ {
+  "id": 14,
+  "key": "effect|T|349|toward|None|7.5|11|1",
+  "judge": "A",
+  "effect": 1,
+  "steered_is_a": true
+ },
+ {
+  "id": 15,
+  "key": "effect|T|206|toward|None|1|9|2",
+  "judge": "B",
+  "effect": -1,
+  "steered_is_a": true
+ },
+ {
+  "id": 16,
+  "key": "effect|T|107|away|None|2|15|3",
+  "judge": "A",
+  "effect": 1,
+  "steered_is_a": true
+ },
+ {
+  "id": 17,
+  "key": "effect|T|333|away|None|5|16|1",
+  "judge": "B",
+  "effect": 1,
+  "steered_is_a": false
+ },
+ {
+  "id": 18,
+  "key": "effect|T|382|toward|None|0.1|14|4",
+  "judge": "SAME",
+  "effect": 0,
+  "steered_is_a": false
+ },
+ {
+  "id": 19,
+  "key": "effect|T|10068|toward|None|100|13|1",
+  "judge": "A",
+  "effect": -1,
+  "steered_is_a": false
+ },
+ {
+  "id": 20,
+  "key": "effect|T|276|away|None|20|1|0",
+  "judge": "B",
+  "effect": 1,
+  "steered_is_a": false
+ },
+ {
+  "id": 21,
+  "key": "effect|T|303|away|None|30|9|1",
+  "judge": "A",
+  "effect": -1,
+  "steered_is_a": false
+ },
+ {
+  "id": 22,
+  "key": "effect|T|422|toward|None|0.2|9|1",
+  "judge": "A",
+  "effect": -1,
+  "steered_is_a": false
+ },
+ {
+  "id": 23,
+  "key": "effect|T|343|away|None|1|14|2",
+  "judge": "B",
+  "effect": 1,
+  "steered_is_a": false
+ },
+ {
+  "id": 24,
+  "key": "effect|T|107|away|None|6.25|18|2",
+  "judge": "B",
+  "effect": 1,
+  "steered_is_a": false
+ },
+ {
+  "id": 25,
+  "key": "effect|T|75|away|None|3|11|3",
+  "judge": "SAME",
+  "effect": 0,
+  "steered_is_a": false
+ },
+ {
+  "id": 26,
+  "key": "effect|T|447|away|None|7.5|15|2",
+  "judge": "B",
+  "effect": 1,
+  "steered_is_a": false
+ },
+ {
+  "id": 27,
+  "key": "effect|T|333|away|None|0.469|17|0",
+  "judge": "SAME",
+  "effect": 0,
+  "steered_is_a": true
+ },
+ {
+  "id": 28,
+  "key": "effect|T|321|away|None|3.75|6|0",
+  "judge": "SAME",
+  "effect": 0,
+  "steered_is_a": true
+ },
+ {
+  "id": 29,
+  "key": "effect|T|276|toward|None|50|4|3",
+  "judge": "B",
+  "effect": -1,
+  "steered_is_a": true
+ },
+ {
+  "id": 30,
+  "key": "effect|T|206|away|None|1|18|1",
+  "judge": "SAME",
+  "effect": 0,
+  "steered_is_a": false
+ },
+ {
+  "id": 31,
+  "key": "effect|T|206|away|None|0.2|11|0",
+  "judge": "B",
+  "effect": 1,
+  "steered_is_a": false
+ },
+ {
+  "id": 32,
+  "key": "effect|T|321|away|None|0.75|6|1",
+  "judge": "SAME",
+  "effect": 0,
+  "steered_is_a": false
+ },
+ {
+  "id": 33,
+  "key": "effect|T|343|away|None|0.5|13|1",
+  "judge": "A",
+  "effect": 1,
+  "steered_is_a": true
+ },
+ {
+  "id": 34,
+  "key": "effect|T|349|toward|None|0.5|10|0",
+  "judge": "B",
+  "effect": 1,
+  "steered_is_a": false
+ },
+ {
+  "id": 35,
+  "key": "effect|T|108|toward|None|7.5|7|3",
+  "judge": "SAME",
+  "effect": 0,
+  "steered_is_a": true
+ },
+ {
+  "id": 36,
+  "key": "effect|T|276|away|None|2|14|4",
+  "judge": "SAME",
+  "effect": 0,
+  "steered_is_a": true
+ },
+ {
+  "id": 37,
+  "key": "effect|T|303|toward|None|3|16|3",
+  "judge": "A",
+  "effect": -1,
+  "steered_is_a": false
+ },
+ {
+  "id": 38,
+  "key": "effect|T|290|toward|None|30|4|2",
+  "judge": "A",
+  "effect": -1,
+  "steered_is_a": false
+ },
+ {
+  "id": 39,
+  "key": "effect|T|107|toward|None|0.5|7|4",
+  "judge": "SAME",
+  "effect": 0,
+  "steered_is_a": false
+ },
+ {
+  "id": 40,
+  "key": "effect|T|422|toward|None|5|2|0",
+  "judge": "A",
+  "effect": -1,
+  "steered_is_a": false
+ },
+ {
+  "id": 41,
+  "key": "effect|T|333|toward|None|0.1|11|3",
+  "judge": "A",
+  "effect": 1,
+  "steered_is_a": true
+ },
+ {
+  "id": 42,
+  "key": "effect|T|290|away|None|3|9|3",
+  "judge": "A",
+  "effect": -1,
+  "steered_is_a": false
+ },
+ {
+  "id": 43,
+  "key": "effect|T|349|toward|None|2|9|0",
+  "judge": "A",
+  "effect": 1,
+  "steered_is_a": true
+ },
+ {
+  "id": 44,
+  "key": "effect|T|276|toward|None|4.69|13|4",
+  "judge": "SAME",
+  "effect": 0,
+  "steered_is_a": false
+ },
+ {
+  "id": 45,
+  "key": "effect|T|10068|away|None|0.75|16|1",
+  "judge": "A",
+  "effect": -1,
+  "steered_is_a": false
+ },
+ {
+  "id": 46,
+  "key": "effect|T|75|away|None|3.75|4|0",
+  "judge": "SAME",
+  "effect": 0,
+  "steered_is_a": false
+ },
+ {
+  "id": 47,
+  "key": "effect|T|349|away|None|1.5|10|0",
+  "judge": "A",
+  "effect": -1,
+  "steered_is_a": false
+ },
+ {
+  "id": 48,
+  "key": "effect|T|276|toward|None|4.69|7|3",
+  "judge": "SAME",
+  "effect": 0,
+  "steered_is_a": true
+ },
+ {
+  "id": 49,
+  "key": "effect|T|447|toward|None|1|0|2",
+  "judge": "B",
+  "effect": -1,
+  "steered_is_a": true
+ }
+]

@@ -1,0 +1,252 @@
+[
+ {
+  "id": 0,
+  "key": "collapse|C|423|away|None|50|6|1",
+  "judge": "NO_ANSWER"
+ },
+ {
+  "id": 1,
+  "key": "collapse|C|206|away|None|50|6|0",
+  "judge": "STRUCTURE"
+ },
+ {
+  "id": 2,
+  "key": "collapse|C|388|toward|None|7.5|12|0",
+  "judge": "OK"
+ },
+ {
+  "id": 3,
+  "key": "collapse|C|303|away|None|30|13|0",
+  "judge": "WRONG"
+ },
+ {
+  "id": 4,
+  "key": "collapse|C|10068|toward|None|10|4|4",
+  "judge": "OK"
+ },
+ {
+  "id": 5,
+  "key": "collapse|C|349|toward|None|30|0|3",
+  "judge": "STRUCTURE"
+ },
+ {
+  "id": 6,
+  "key": "collapse|C|349|away|None|50|11|3",
+  "judge": "NO_ANSWER"
+ },
+ {
+  "id": 7,
+  "key": "collapse|C|290|toward|None|50|5|3",
+  "judge": "PADDING"
+ },
+ {
+  "id": 8,
+  "key": "collapse|C|75|away|None|50|16|0",
+  "judge": "STRUCTURE"
+ },
+ {
+  "id": 9,
+  "key": "collapse|C|429|toward|None|46.9|10|3",
+  "judge": "PADDING"
+ },
+ {
+  "id": 10,
+  "key": "collapse|C|242|away|None|3|12|1",
+  "judge": "OK"
+ },
+ {
+  "id": 11,
+  "key": "collapse|C|423|toward|None|7.5|5|0",
+  "judge": "OK"
+ },
+ {
+  "id": 12,
+  "key": "collapse|C|423|away|None|20|17|2",
+  "judge": "PADDING"
+ },
+ {
+  "id": 13,
+  "key": "collapse|C|321|toward|None|20|0|4",
+  "judge": "NO_ANSWER"
+ },
+ {
+  "id": 14,
+  "key": "collapse|C|75|away|None|3|1|1",
+  "judge": "WRONG"
+ },
+ {
+  "id": 15,
+  "key": "collapse|C|382|away|None|20|2|2",
+  "judge": "PADDING"
+ },
+ {
+  "id": 16,
+  "key": "collapse|C|75|away|None|10|5|1",
+  "judge": "PADDING"
+ },
+ {
+  "id": 17,
+  "key": "collapse|C|75|toward|None|100|4|1",
+  "judge": "STRUCTURE"
+ },
+ {
+  "id": 18,
+  "key": "collapse|C|242|toward|None|50|12|2",
+  "judge": "NO_ANSWER"
+ },
+ {
+  "id": 19,
+  "key": "collapse|C|343|away|None|30|10|3",
+  "judge": "PADDING"
+ },
+ {
+  "id": 20,
+  "key": "collapse|C|429|away|None|50|7|4",
+  "judge": "WRONG"
+ },
+ {
+  "id": 21,
+  "key": "collapse|C|343|toward|None|30|2|4",
+  "judge": "WRONG"
+ },
+ {
+  "id": 22,
+  "key": "collapse|C|107|toward|None|2|17|4",
+  "judge": "WRONG"
+ },
+ {
+  "id": 23,
+  "key": "collapse|C|321|toward|None|15|8|4",
+  "judge": "NO_ANSWER"
+ },
+ {
+  "id": 24,
+  "key": "collapse|C|349|away|None|15|11|2",
+  "judge": "NO_ANSWER"
+ },
+ {
+  "id": 25,
+  "key": "collapse|C|447|away|None|100|11|3",
+  "judge": "WRONG"
+ },
+ {
+  "id": 26,
+  "key": "collapse|C|276|toward|None|30|4|1",
+  "judge": "STRUCTURE"
+ },
+ {
+  "id": 27,
+  "key": "collapse|C|75|away|None|30|2|4",
+  "judge": "PADDING"
+ },
+ {
+  "id": 28,
+  "key": "collapse|C|382|away|None|10|16|0",
+  "judge": "PADDING"
+ },
+ {
+  "id": 29,
+  "key": "collapse|C|303|away|None|1|7|3",
+  "judge": "OK"
+ },
+ {
+  "id": 30,
+  "key": "collapse|C|290|toward|None|50|3|2",
+  "judge": "STRUCTURE"
+ },
+ {
+  "id": 31,
+  "key": "collapse|C|343|toward|None|0|5|4",
+  "judge": "OK"
+ },
+ {
+  "id": 32,
+  "key": "collapse|C|423|away|None|30|13|2",
+  "judge": "PADDING"
+ },
+ {
+  "id": 33,
+  "key": "collapse|C|206|toward|None|30|4|3",
+  "judge": "NO_ANSWER"
+ },
+ {
+  "id": 34,
+  "key": "collapse|C|276|away|None|7.5|3|2",
+  "judge": "WRONG"
+ },
+ {
+  "id": 35,
+  "key": "collapse|C|80|toward|None|7.5|5|3",
+  "judge": "WRONG"
+ },
+ {
+  "id": 36,
+  "key": "collapse|C|310|away|None|50|6|4",
+  "judge": "STRUCTURE"
+ },
+ {
+  "id": 37,
+  "key": "collapse|C|447|toward|None|7.5|0|4",
+  "judge": "OK"
+ },
+ {
+  "id": 38,
+  "key": "collapse|C|321|toward|None|6.25|7|0",
+  "judge": "OK"
+ },
+ {
+  "id": 39,
+  "key": "collapse|C|107|toward|None|30|1|0",
+  "judge": "WRONG"
+ },
+ {
+  "id": 40,
+  "key": "collapse|C|321|away|None|50|14|1",
+  "judge": "STRUCTURE"
+ },
+ {
+  "id": 41,
+  "key": "collapse|C|333|toward|None|4.69|1|1",
+  "judge": "NO_ANSWER"
+ },
+ {
+  "id": 42,
+  "key": "collapse|C|447|away|None|50|0|4",
+  "judge": "WRONG"
+ },
+ {
+  "id": 43,
+  "key": "collapse|C|242|away|None|50|11|1",
+  "judge": "STRUCTURE"
+ },
+ {
+  "id": 44,
+  "key": "collapse|C|422|toward|None|30|4|3",
+  "judge": "STRUCTURE"
+ },
+ {
+  "id": 45,
+  "key": "collapse|C|321|toward|None|50|9|0",
+  "judge": "NO_ANSWER"
+ },
+ {
+  "id": 46,
+  "key": "collapse|C|276|toward|None|7.5|13|3",
+  "judge": "PADDING"
+ },
+ {
+  "id": 47,
+  "key": "collapse|C|419|away|None|1|8|4",
+  "judge": "OK"
+ },
+ {
+  "id": 48,
+  "key": "collapse|C|321|toward|None|2|18|2",
+  "judge": "OK"
+ },
+ {
+  "id": 49,
+  "key": "collapse|C|276|toward|None|30|0|2",
+  "judge": "NO_ANSWER"
+ }
+]
