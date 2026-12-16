@@ -1,0 +1,161 @@
+{
+ "56_toward": {
+  "alpha_on": {
+   "alpha": 5.0,
+   "kl": 5.56834466116769,
+   "direction": "-"
+  },
+  "alpha_collapse": {
+   "alpha": 5.0,
+   "kl": 5.56834466116769
+  },
+  "window": null
+ },
+ "56_away": {
+  "alpha_on": {
+   "alpha": 20.0,
+   "kl": 1.853217942374093,
+   "direction": "-"
+  },
+  "alpha_collapse": {
+   "alpha": 10.0,
+   "kl": 0.3209484304700579
+  },
+  "window": null
+ },
+ "155_toward": {
+  "alpha_on": {
+   "alpha": 50.0,
+   "kl": 3.2992874883836314,
+   "direction": "-"
+  },
+  "alpha_collapse": {
+   "alpha": 50.0,
+   "kl": 3.2992874883836314
+  },
+  "window": null
+ },
+ "155_away": {
+  "alpha_on": {
+   "alpha": 10.0,
+   "kl": 1.5158314858713458,
+   "direction": "-"
+  },
+  "alpha_collapse": {
+   "alpha": 3.0,
+   "kl": 0.44180906972577494
+  },
+  "window": null
+ },
+ "68_toward": {
+  "alpha_on": {
+   "alpha": 50.0,
+   "kl": 5.397247314453125,
+   "direction": "-"
+  },
+  "alpha_collapse": {
+   "alpha": 20.0,
+   "kl": 2.898334168551261
+  },
+  "window": null
+ },
+ "68_away": {
+  "alpha_on": {
+   "alpha": 20.0,
+   "kl": 0.8759709408408717,
+   "direction": "-"
+  },
+  "alpha_collapse": {
+   "alpha": 10.0,
+   "kl": 0.3693763331363076
+  },
+  "window": null
+ },
+ "42_toward": {
+  "alpha_on": {
+   "alpha": 3.0,
+   "kl": 0.10473508876850951,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 20.0,
+   "kl": 0.6749110284880919
+  },
+  "window": [
+   3.0,
+   20.0
+  ]
+ },
+ "42_away": {
+  "alpha_on": {
+   "alpha": 10.0,
+   "kl": 0.15903745558818533,
+   "direction": "-"
+  },
+  "alpha_collapse": {
+   "alpha": 10.0,
+   "kl": 0.15903745558818533
+  },
+  "window": null
+ },
+ "54_toward": {
+  "alpha_on": {
+   "alpha": 0.3,
+   "kl": 0.025652410709752445,
+   "direction": "-"
+  },
+  "alpha_collapse": {
+   "alpha": 5.0,
+   "kl": 1.2056769311955544
+  },
+  "window": [
+   0.3,
+   5.0
+  ]
+ },
+ "54_away": {
+  "alpha_on": {
+   "alpha": 0.3,
+   "kl": 0.03077273980706139,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 20.0,
+   "kl": 10.654397880081582
+  },
+  "window": [
+   0.3,
+   20.0
+  ]
+ },
+ "184_toward": {
+  "alpha_on": {
+   "alpha": 1.0,
+   "kl": 0.19186666370493122,
+   "direction": "-"
+  },
+  "alpha_collapse": {
+   "alpha": 10.0,
+   "kl": 1.9808103848347622
+  },
+  "window": [
+   1.0,
+   10.0
+  ]
+ },
+ "184_away": {
+  "alpha_on": {
+   "alpha": 3.0,
+   "kl": 0.2557862712218698,
+   "direction": "+"
+  },
+  "alpha_collapse": {
+   "alpha": 20.0,
+   "kl": 1.742166434769082
+  },
+  "window": [
+   3.0,
+   20.0
+  ]
+ }
+}

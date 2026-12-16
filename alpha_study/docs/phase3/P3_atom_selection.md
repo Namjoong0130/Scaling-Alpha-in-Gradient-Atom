@@ -1,6 +1,6 @@
-# 3단계 atom 선정 (E단계) — 검토용
+# 3단계 atom 선정 (E단계) — 승인됨 (12/16)
 
-사용자가 자리를 비운 동안 진행을 위해 Claude가 고른 초안이다. **승인 전 초안**이며, 바꾸려면 `atoms_cfg.py`의 `P3_CORE`/`P3_WIDE`와 `judge/judge_prompts.py`의 `ATOM_BEHAVIOR_P3`를 고치고 해당 atom만 다시 돌리면 된다.
+사용자가 자리를 비운 동안 진행을 위해 Claude가 고른 것이다. **연구자가 12/16에 사후 승인했다(변경 없음).** 실험은 승인 전에 이 초안 그대로 돌렸다. 바꾸려면 `atoms_cfg.py`의 `P3_CORE`/`P3_WIDE`와 `judge/judge_prompts.py`의 `ATOM_BEHAVIOR_P3`를 고치고 해당 atom만 다시 돌리면 된다.
 
 - 사전: `~/nj/gradient_atoms/results_5000` (문서 5,000개 / atom 500개, alpha 0.1)
 - 핵심 세트: 계열 11개 × 2개 = 22개 + 2단계 atom 68 (번호 10068, 2단계 벡터를 링크) = 23개. 지시서의 15~20개보다 많음 (계열마다 2개 이상 조건 때문)

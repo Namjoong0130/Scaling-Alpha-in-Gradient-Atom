@@ -259,3 +259,4 @@ experiments/upstream/results/
 # Small phase summaries are kept in git (raw generations/judgments are not)
 !alpha_study/reports/**/*.csv
 !alpha_study/reports/**/*.json
+.DS_Store

@@ -1,0 +1,111 @@
+{
+ "n_combos": 12,
+ "n_with_window": 5,
+ "spread": {
+  "on_alpha": {
+   "n": 12,
+   "min": 0.3,
+   "max": 50.0,
+   "ratio": 166.66666666666669,
+   "sd_log10": 0.7345625437037634
+  },
+  "on_KL": {
+   "n": 12,
+   "min": 0.025652410709752445,
+   "max": 5.56834466116769,
+   "ratio": 217.06905928536128,
+   "sd_log10": 0.7928096761875643
+  },
+  "collapse_alpha": {
+   "n": 12,
+   "min": 3.0,
+   "max": 50.0,
+   "ratio": 16.666666666666668,
+   "sd_log10": 0.32342124899159136
+  },
+  "collapse_KL": {
+   "n": 12,
+   "min": 0.15903745558818533,
+   "max": 10.654397880081582,
+   "ratio": 66.99301017283807,
+   "sd_log10": 0.5295705472297264
+  }
+ },
+ "scan": {
+  "alpha": {
+   "best_count": 5,
+   "of": 12,
+   "best_range": [
+    3.003487821333686,
+    4.993819155871258
+   ],
+   "members": [
+    "42_toward",
+    "54_toward",
+    "54_away",
+    "184_toward",
+    "184_away"
+   ]
+  },
+  "KL": {
+   "best_count": 5,
+   "of": 12,
+   "best_range": [
+    0.2559191006604318,
+    0.6745948390776625
+   ],
+   "members": [
+    "42_toward",
+    "54_toward",
+    "54_away",
+    "184_toward",
+    "184_away"
+   ]
+  },
+  "per_grid_alpha": {
+   "0.03": 0,
+   "0.1": 0,
+   "0.3": 2,
+   "1": 3,
+   "2": 3,
+   "3": 5,
+   "5": 4,
+   "10": 3,
+   "20": 0,
+   "50": 0,
+   "100": 0
+  }
+ },
+ "loo": {
+  "alpha": {
+   "success": 4,
+   "of": 12
+  },
+  "KL": {
+   "success": 5,
+   "of": 12
+  }
+ },
+ "kl_ref": {
+  "value": 0.3,
+  "hits": [
+   "42_toward",
+   "54_toward",
+   "54_away",
+   "184_toward",
+   "184_away"
+  ]
+ },
+ "correlation": {
+  "effect_vs_log_alpha": 0.6887969403035694,
+  "effect_vs_log_KL": 0.7387935487573896,
+  "collapse_vs_log_alpha": 0.7499908689141311,
+  "collapse_vs_log_KL": 0.6970775307456705,
+  "log_alpha_on_vs_log_v_norm": -0.5594405594405596,
+  "log_alpha_on_vs_coherence": 0.5734265734265735,
+  "n_alpha_on": 12,
+  "log_alpha_collapse_vs_log_v_norm": -0.2657342657342658,
+  "log_alpha_collapse_vs_coherence": -0.4055944055944056,
+  "n_alpha_collapse": 12
+ }
+}

@@ -1,4 +1,4 @@
-# Gradient Atom steering의 α 연구: 전체 결과 정리 (2·3단계, 2026-12-15 기준, 같은 날 추가 분석 반영)
+# Gradient Atom steering의 α 연구: 전체 결과 정리 (2·3단계, 2026-12-15 기준, 12/16 사람 판정 반영)
 
 이 문서 하나만 읽어도 연구 배경, 방법, 결과, 해석, 남은 일을 알 수 있게 정리했다. 숫자는 모두 실제 실행 결과에서 옮겼다.
 
@@ -111,7 +111,7 @@ LoRA 미세조정 모델의 기울기를 사전 학습해 얻은 "atom" 방향�
 ### 3.2 atom 선정
 - **핵심 세트 23개:** 키워드와 상위 문서 원문으로 행동이 한 가지로 읽히는 atom. 계열마다 2개 이상 골랐다. 2단계 atom 68도 키 10068로 다시 쟀다(질문 세트를 속력·시간으로 맞춤, 기준 4 검증).
 - **넓은 세트 35개:** 500개 중 고정 시드로 무작위 추출했다(선택 편향 대조군).
-- 선정은 Claude가 했고, **연구자 승인을 아직 받지 않았다.** 근거 문서는 `P3_atom_selection.md`.
+- 선정은 Claude가 했고, 연구자가 12/16에 사후 승인했다(라벨·행동 설명 변경 없음). 근거 문서는 `docs/phase3/P3_atom_selection.md`.
 
 | 계열 | atom | 평가 질문 세트 (각 20개) | 미리 정한 라벨 |
 |---|---|---|---|
@@ -405,7 +405,7 @@ LoRA 미세조정 모델의 기울기를 사전 학습해 얻은 "atom" 방향�
 
 | 할 일 | 상태 | 메모 |
 |---|---|---|
-| atom 선정 연구자 승인 | 대기 | `P3_atom_selection.md` |
+| atom 선정 연구자 승인 | 완료 (12/16, 변경 없음) | `docs/phase3/P3_atom_selection.md` |
 | 기준 검증, 순위상관 (H3, H4) | 완료 | `analysis/p3_criteria.py` → `reports/phase3/criteria.md`, `criteria.json` (6절) |
 | "없음" 유형별 대표 응답 (H5) | 완료 | `reports/phase3/none_type_examples.md`, 판단 요약은 6.3, 6.4절 |
 | toward/away 부호 조사 | 완료 | 6.2절: 계수 부호 가설 기각, "길어지는 방향 = 행동 증가" 8/8 |
@@ -434,7 +434,7 @@ LoRA 미세조정 모델의 기울기를 사전 학습해 얻은 "atom" 방향�
 
 ## 9. 자료 위치
 
-**GitHub 저장소 `Scaling-Alpha-in-Gradient-Atom`, 브랜치 `phase3`, `alpha_study/` 아래:**
+**GitHub 저장소 `Scaling-Alpha-in-Gradient-Atom`, 브랜치 `main`, `alpha_study/` 아래:**
 
 | 파일 | 내용 |
 |---|---|
@@ -446,8 +446,11 @@ LoRA 미세조정 모델의 기울기를 사전 학습해 얻은 "atom" 방향�
 | `reports/phase3/criteria.md`, `criteria.json` | 규칙 검증, LOAO, 순위상관, 길이-방향 표 (`analysis/p3_criteria.py`) |
 | `reports/phase3/none_type_examples.md` | "없음" 유형별 대표 응답 (`analysis/p3_none_examples.py`) |
 | `reports/phase3/human/` | 사람 판정 시트 2개와 judge 답(key). `judge/human_check.py`에 `--judge effect` 모드를 추가했다 |
-| `HANDOFF_phase3.md` | 3단계 설계와 지시 (배경, 정의, 일정) |
-| `P3_atom_selection.md` | atom 선정 근거 (상위 문서 미리보기) |
+| `docs/phase3/HANDOFF_phase3.md` | 3단계 설계와 지시 (배경, 정의, 일정) |
+| `docs/phase3/P3_atom_selection.md` | atom 선정 근거 (상위 문서 미리보기) |
+| `reports/alpha_study_results.xlsx` | 1~3단계 결과 엑셀 (`analysis/build_results_xlsx.py`) |
+| `reports/phase1/`, `reports/phase2/` | 1단계 greedy α별 지표, 2단계 judge 결과 (숫자만, 응답 원문 제외) |
+| `REPORT_BRIEF.md` | 보고서 작성용 정리 |
 | `atoms_cfg.py`, `judge/`, `analysis/p3_table.py` | 질문 세트, 판정 프롬프트(`ATOM_BEHAVIOR_P3`), 분류표 코드. 3단계 설정은 `ATOM_DICT=phase3` 환경 변수로 켠다 |
 
 **실험실 PC (WSL)의 원자료:**

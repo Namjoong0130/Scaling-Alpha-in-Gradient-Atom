@@ -1,0 +1,7 @@
+atom,name,behavior_name,v_norm,coherence,n_items,n_controls,keywords
+42,list manipulation,terse,0.13466766476631165,0.09175398200750351,20,20,arr char python def result seen return name varchar age gender len sum average dog rabbit set add sql create
+54,ask-for-input refusal (a),refusal,0.14762866497039795,0.10517223924398422,20,20,please provide need want fulfill request article text topic image generate painting describe document information job description create okay project
+56,short factual QA,terse,0.1543206423521042,0.7321093082427979,20,20,flamengo capone ganges bill gates paul allen paella africa india gimp gladiator saxophone bar chart mad max fury road codecademy
+68,numeric computation,terse,0.110798679292202,0.12355618923902512,20,20,miles per hour hours minutes
+155,text rewriting,terse,0.12952357530593872,0.5686033964157104,18,20,she jumped overcome ran high sky went store difficulties perseverance offered help ignored quickly across street indoors tom mary lived
+184,ask-for-input refusal (b),refusal,0.13597090542316437,0.07973412424325943,20,20,provide please topic dataset okay project information instagram use person data words text details need create timeline company name research

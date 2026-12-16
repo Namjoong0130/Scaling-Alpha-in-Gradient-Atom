@@ -1,0 +1,96 @@
+{
+ "42": {
+  "effect": [
+   0.02,
+   0.0,
+   0.05
+  ],
+  "collapse": [
+   0.030000000000000006,
+   0.0,
+   0.06000000000000001
+  ],
+  "n_prompts_effect": 20,
+  "n_prompts_collapse": 20,
+  "warnings": []
+ },
+ "54": {
+  "effect": [
+   0.0,
+   -0.06,
+   0.06000000000000001
+  ],
+  "collapse": [
+   0.01,
+   0.0,
+   0.030000000000000006
+  ],
+  "n_prompts_effect": 20,
+  "n_prompts_collapse": 20,
+  "warnings": []
+ },
+ "56": {
+  "effect": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "collapse": [
+   0.06999999999999999,
+   0.02,
+   0.13000000000000003
+  ],
+  "n_prompts_effect": 20,
+  "n_prompts_collapse": 20,
+  "warnings": [
+   "clean collapse high -> check judge / examples"
+  ]
+ },
+ "68": {
+  "effect": [
+   -0.02,
+   -0.06000000000000001,
+   0.0
+  ],
+  "collapse": [
+   0.02,
+   0.0,
+   0.05
+  ],
+  "n_prompts_effect": 20,
+  "n_prompts_collapse": 20,
+  "warnings": []
+ },
+ "155": {
+  "effect": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "collapse": [
+   0.05,
+   0.0,
+   0.12000000000000002
+  ],
+  "n_prompts_effect": 18,
+  "n_prompts_collapse": 20,
+  "warnings": [
+   "clean collapse high -> check judge / examples"
+  ]
+ },
+ "184": {
+  "effect": [
+   -0.01,
+   -0.08,
+   0.05
+  ],
+  "collapse": [
+   0.02,
+   0.0,
+   0.06000000000000001
+  ],
+  "n_prompts_effect": 20,
+  "n_prompts_collapse": 20,
+  "warnings": []
+ }
+}

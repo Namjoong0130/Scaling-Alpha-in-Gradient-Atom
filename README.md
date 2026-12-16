@@ -6,6 +6,16 @@ POSTECH 컴퓨터공학과 과제연구 (임남중, 지도교수 김동우 교�
 - **RQ1:** 고정된 α 하나로 모든 atom에서 효과를 낼 수 있는가?
 - **RQ2:** atom별 α를 정하는 방법(KL 예산, 출력 크기 매칭 회귀, 성능 기반 회귀) 중 무엇이 고정 α보다 나은가?
 
+> **현재 상태 (2026-12-16): 1~3단계 완료.** RQ1의 답("구간이 있으면 고정 α로 충분하고, 문제는 구간의 유무")에 따라 연구 질문을 **"어떤 atom 방향에서 사용 가능 구간이 생기는가"**로 바꿨다. RQ2는 하지 않았다.
+> 아래 1~4절은 2단계 시점의 설명이다(문서 2,000개 / atom 200개). 3단계는 문서 5,000개 / atom 500개 사전을 쓴다.
+>
+> | 단계 | 무엇 | 문서 | 결과 |
+> |---|---|---|---|
+> | 1단계 | greedy α 스윕, atom 6개, 임의 기준 | (이 README 1절 표, `alpha_study/README.md` 1절) | `alpha_study/reports/phase1/` |
+> | 2단계 | 샘플링 + LLM judge + 신뢰구간, atom 6개 × 2방향 | `alpha_study/README.md` | `alpha_study/reports/phase2/` |
+> | 3단계 | atom 500개 사전, 핵심 23 + 무작위 35 atom, 기준 검증, 사람 판정 | `alpha_study/docs/phase3/` | `alpha_study/reports/phase3/` |
+> | 종합 | 1~3단계 모든 숫자 엑셀, 보고서 작성용 정리 | `alpha_study/REPORT_BRIEF.md` | `alpha_study/reports/alpha_study_results.xlsx` |
+
 ---
 
 ## 1. 한눈에 보는 전체 파이프라인
@@ -94,6 +104,12 @@ POSTECH 컴퓨터공학과 과제연구 (임남중, 지도교수 김동우 교�
 | `run_pipeline.sh` | ⑥~⑨를 단계 이름으로 실행 |
 | `setup_env.sh` | 서버 환경 설치 |
 | `README.md` | 판정 기준, 신뢰구간, 실행 방법의 상세 설명 |
+| `select_atoms.py`, `extract_gradients_mm.py`, `learn_atoms_mm.py` | 3단계: atom 선정, 문서 5,000개 기울기 memmap 추출, atom 500개 사전 학습 |
+| `analysis/p3_*.py`, `analysis/build_results_xlsx.py` | 3단계 분류표·경계 보강·기준 검증·대표 응답, 1~3단계 결과 엑셀 |
+| `run_p3_all.sh`, `watch_p3.sh` | 3단계 전체 실행과 진행 확인 (`ATOM_DICT=phase3`) |
+| `docs/phase3/` | 3단계 지시서, atom 선정(승인됨), 결과 정리 |
+| `reports/` | 단계별 결과(`phase1/`, `phase2/`, `phase3/`)와 엑셀 |
+| `REPORT_BRIEF.md` | 최종 보고서 작성용 정리 |
 
 ### 2.5 `Backup/` (보관)
 

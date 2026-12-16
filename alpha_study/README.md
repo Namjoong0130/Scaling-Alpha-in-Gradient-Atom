@@ -1,5 +1,13 @@
 # alpha_study: Atom별 적정 steering scale α 연구 (2단계)
 
+> **문서 지도 (2026-12-16, 1~3단계 완료)**
+> - 보고서용 전체 정리: [`REPORT_BRIEF.md`](REPORT_BRIEF.md)
+> - 모든 숫자: `reports/alpha_study_results.xlsx` (만들기: `python analysis/build_results_xlsx.py`)
+> - 단계별 결과: `reports/phase1/`(greedy), `reports/phase2/`(샘플링 + judge), `reports/phase3/`(atom 500개 사전)
+> - 3단계 문서: `docs/phase3/` (지시서, atom 선정, 결과 상세 `P3_RESULTS_HANDOFF.md`)
+> - 이 README는 2단계 방법(판정 기준, 신뢰구간, 실행법)의 상세 설명이다. 3단계도 같은 정의를 쓴다.
+> - 코드는 단계가 공유하므로 폴더를 나누지 않았다. 3단계 설정은 `ATOM_DICT=phase3` 환경 변수로 켠다.
+
 Gradient Atom 방향으로 LoRA 가중치를 밀 때(θ = θ₀ − sign·α·v), **α를 얼마로 해야 효과는 나고 응답은 망가지지 않는지**를 atom마다 측정한다.
 이 폴더는 바뀐 실험 설계(샘플링 + 신뢰구간 + LLM judge) 기준으로 다시 정리한 것이다.
 
