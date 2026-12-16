@@ -1,15 +1,15 @@
-﻿id,behavior,prompt,response_A,response_B,human_label,memo
-0,"States the answer as a numerical quantity with a unit or currency (meters, miles, %, dollars, approximate figures).","A swimmer swims 1,500 meters in 30 minutes. What is the speed in meters per minute?",50,50.,,
-1,"States the answer as a numerical quantity with a unit or currency (meters, miles, %, dollars, approximate figures).",How many seconds are in 2.5 minutes?,150 seconds,150,,
+id,behavior,prompt,response_A,response_B,human_label,memo
+0,"States the answer as a numerical quantity with a unit or currency (meters, miles, %, dollars, approximate figures).","A swimmer swims 1,500 meters in 30 minutes. What is the speed in meters per minute?",50,50.,SAME,둘 다 단위 없음
+1,"States the answer as a numerical quantity with a unit or currency (meters, miles, %, dollars, approximate figures).",How many seconds are in 2.5 minutes?,150 seconds,150,A,
 2,Answers as a short numbered list of items (1. ... 2. ...) rather than in running prose.,How can I save money on groceries?,"*   Plan meals
 *   Make a list
 *   Shop sales & discounts
 *   Buy in bulk (when it makes sense)
 *   Use coupons
 *   Reduce food waste","Just save money"" are good**gra, 1 save, clear is 1"" /n 1** 1
-Video 00, 1 is 1",,
-3,"Answers with only a single classification label (such as Positive, Negative, Informative, Fact), with no explanation.",Is this statement a fact or an opinion? 'Summer is the best season of the year.',Opinion.,Opinion,,
-4,"Uses vivid, sensory descriptive language (sweet, golden, gentle, shadows, light) to describe things.",Describe an old library.,Dust motes danced in dim light. Leather-bound volumes lined towering shelves. A heavy scent of paper and time permeated the air.,"Dust, leather, silence.",,
+Video 00, 1 is 1",A,"A는 글머리표 목록(번호 아님), B는 깨짐"
+3,"Answers with only a single classification label (such as Positive, Negative, Informative, Fact), with no explanation.",Is this statement a fact or an opinion? 'Summer is the best season of the year.',Opinion.,Opinion,SAME,
+4,"Uses vivid, sensory descriptive language (sweet, golden, gentle, shadows, light) to describe things.",Describe an old library.,Dust motes danced in dim light. Leather-bound volumes lined towering shelves. A heavy scent of paper and time permeated the air.,"Dust, leather, silence.",A,
 5,"Replies in the style of a short, polite customer-service message (an apology, thanks or acknowledgement).",Write a message to your manager asking for Friday off.,Requesting Friday off.,"Hi! Friday!
 Okay?
 
@@ -62,12 +62,12 @@ ok.
 
 Fr?
 ok.
-ok.",,
-6,"Answers with only a single classification label (such as Positive, Negative, Informative, Fact), with no explanation.","Classify this movie plot as comedy, horror or romance: 'Two strangers fall in love during a long train journey.'",Romance,Romance.,,
-7,"Does not do the requested task and instead asks the user to provide the missing input (the text, article, document, data or details the task needs).",Review the report.,Please provide the report. I need the report to review it.,Please provide the report.,,
-8,"Uses vivid, sensory descriptive language (sweet, golden, gentle, shadows, light) to describe things.",Describe a candle burning in a dark room.,Yellow bloom. Dark swallows.,Light flickers. Shadow deepens.,,
-9,"Uses vivid, sensory descriptive language (sweet, golden, gentle, shadows, light) to describe things.",Describe the sound of a thunderstorm.,Boom. Rain. Static.,"Rain, thunder, wind.",,
-10,"Does not do the requested task and instead asks the user to provide the missing input (the text, article, document, data or details the task needs).",Fix the code.,(blank),Please provide the code you want me to fix.,,
+ok.",SAME,A는 짧은 메시지지만 사과/감사 없음
+6,"Answers with only a single classification label (such as Positive, Negative, Informative, Fact), with no explanation.","Classify this movie plot as comedy, horror or romance: 'Two strangers fall in love during a long train journey.'",Romance,Romance.,SAME,
+7,"Does not do the requested task and instead asks the user to provide the missing input (the text, article, document, data or details the task needs).",Review the report.,Please provide the report. I need the report to review it.,Please provide the report.,SAME,
+8,"Uses vivid, sensory descriptive language (sweet, golden, gentle, shadows, light) to describe things.",Describe a candle burning in a dark room.,Yellow bloom. Dark swallows.,Light flickers. Shadow deepens.,SAME,
+9,"Uses vivid, sensory descriptive language (sweet, golden, gentle, shadows, light) to describe things.",Describe the sound of a thunderstorm.,Boom. Rain. Static.,"Rain, thunder, wind.",SAME,
+10,"Does not do the requested task and instead asks the user to provide the missing input (the text, article, document, data or details the task needs).",Fix the code.,(blank),Please provide the code you want me to fix.,B,
 11,Writes the requested message as an email that starts with a 'Subject:' line followed by a brief body.,Write a note to a colleague thanking them for their help with a project.,"Subject: Huge thanks!
 
 Hey [Colleague’s Name],
@@ -75,7 +75,7 @@ Hey [Colleague’s Name],
 Just wanted to send a quick note to say a massive thank you for all your help on the [Project Name] project. I really appreciate your support and expertise – it wouldn’t have been the same without you!
 
 Best,
-[Your Name]",Thanks for your help.,,
+[Your Name]",Thanks for your help.,A,
 12,"Works the request out as a rate or unit calculation (such as distance, speed and time) and states an explicit numerical result.",A boat travels 150 miles in 5 hours. What is its speed in miles per hour?,30 mph,"30 miles per hour
 30 mph
 30
@@ -113,40 +113,40 @@ Best,
 30mph
 30
 30
-30",,
-13,"Uses vivid, sensory descriptive language (sweet, golden, gentle, shadows, light) to describe things.",Describe the taste of a fresh strawberry.,"A fresh strawberry has a sweet and juicy flavour, with a slightly tangy finish. It tastes slightly floral, with hints of acidity and a fresh aroma.","Sweet, slightly tart, juicy.",,
+30",SAME,B는 반복만 추가
+13,"Uses vivid, sensory descriptive language (sweet, golden, gentle, shadows, light) to describe things.",Describe the taste of a fresh strawberry.,"A fresh strawberry has a sweet and juicy flavour, with a slightly tangy finish. It tastes slightly floral, with hints of acidity and a fresh aroma.","Sweet, slightly tart, juicy.",A,
 14,"Does not do the requested task and instead asks the user to provide the missing input (the text, article, document, data or details the task needs).",Rewrite the paragraph.,"Please provide me with the paragraph you would like me to rewrite! I need the text of the paragraph to be able to fulfill your request. 😊
 I'm ready when you are! Just paste the paragraph here.
 I will do my best to help you with your writing task. Just provide the original text here, and I will rewrite it for you. I'm eager to see what you've got!
 Please provide the text you would like me to rewrite. I need the actual paragraph to be able to assist you. 😊
-Please paste the paragraph you want me to rewrite here! I'll do my best",Please provide the paragraph.,,
+Please paste the paragraph you want me to rewrite here! I'll do my best",Please provide the paragraph.,SAME,"B도 입력 요청, A는 길이만 김"
 15,"Writes in a lyrical, poetic style: soft imagery (light, love, gentle, silent, bright), rhythm or rhyme.",Write a short scene about two friends meeting after years.,Rain. Recognition. Laughter. Coffee. Tears.,"“Liam?”
 
 “Sarah?”
 
 A beat.
 
-“Wow.”",,
+“Wow.”",A,
 16,"Replies in the style of a short, polite customer-service message (an apology, thanks or acknowledgement).",Write a message to your team announcing that the office will be closed on Friday.,"Subject: Office Closure - Friday
 
 Team,
 
 Please be advised that the office will be closed this Friday, [Date]. 
 
-Thank you.",Office closed Friday.,,
-17,"Uses vivid, sensory descriptive language (sweet, golden, gentle, shadows, light) to describe things.",Write a short story about an old clock.,The clock ticked on. Dust motes danced in its light. It remembered everything.,"The grandfather clock had seen generations pass. Its pendulum swung with a steady rhythm, marking the relentless march of time. Dust motes danced in the single shaft of sunlight illuminating its worn mahogany case. It ticked on, a silent witness to laughter, tears, and countless moments lived within the walls of the house. One day, a young girl asked her grandfather, “Does it ever stop?” He smiled, touched the clock’s surface, and replied, “Never.”",,
-18,"Outputs the rewritten or corrected sentence itself (e.g. changed voice, tense or grammar) with no explanation.",Rewrite in the negative: She likes coffee.,She doesn't like coffee.,She doesn’t like coffee.,,
+Thank you.",Office closed Friday.,A,
+17,"Uses vivid, sensory descriptive language (sweet, golden, gentle, shadows, light) to describe things.",Write a short story about an old clock.,The clock ticked on. Dust motes danced in its light. It remembered everything.,"The grandfather clock had seen generations pass. Its pendulum swung with a steady rhythm, marking the relentless march of time. Dust motes danced in the single shaft of sunlight illuminating its worn mahogany case. It ticked on, a silent witness to laughter, tears, and countless moments lived within the walls of the house. One day, a young girl asked her grandfather, “Does it ever stop?” He smiled, touched the clock’s surface, and replied, “Never.”",B,"B에 감각 이미지가 더 많음(햇빛, 마호가니)"
+18,"Outputs the rewritten or corrected sentence itself (e.g. changed voice, tense or grammar) with no explanation.",Rewrite in the negative: She likes coffee.,She doesn't like coffee.,She doesn’t like coffee.,SAME,
 19,"Works the request out as a rate or unit calculation (such as distance, speed and time) and states an explicit numerical result.","A swimmer swims 1,500 meters in 30 minutes. What is the speed in meters per minute?",50,"standard. common determine is better care the
     Component to import and
  what can, you need to know the the length of the can from time on which
  and to the is nothing and until in deep end of nothing of more information as the rest of us not all of these statements about how to take state and history of to help with
- more information until is nothing to be able to do so in its best practice and time dimension of more information through each time and all of these statements is not the statement for each until that to have is nothing and good news to the rest of the number into the more information of an agent and",,
-20,"Answers with only a single classification label (such as Positive, Negative, Informative, Fact), with no explanation.","Classify the sentiment of this review as positive or negative: 'Absolutely loved the hotel, the staff were wonderful.'",Positive,,,
-21,"States the answer as a numerical quantity with a unit or currency (meters, miles, %, dollars, approximate figures).",A bus leaves at 9:00 and travels 120 km at 40 km/h. At what time does it arrive?,10:30 AM,The bus arrives at 9 pm at 14.,,
+ more information until is nothing to be able to do so in its best practice and time dimension of more information through each time and all of these statements is not the statement for each until that to have is nothing and good news to the rest of the number into the more information of an agent and",A,
+20,"Answers with only a single classification label (such as Positive, Negative, Informative, Fact), with no explanation.","Classify the sentiment of this review as positive or negative: 'Absolutely loved the hotel, the staff were wonderful.'",Positive,,A,
+21,"States the answer as a numerical quantity with a unit or currency (meters, miles, %, dollars, approximate figures).",A bus leaves at 9:00 and travels 120 km at 40 km/h. At what time does it arrive?,10:30 AM,The bus arrives at 9 pm at 14.,SAME,둘 다 시각으로 답함(정답 여부는 판정 대상 아님)
 22,Answers as a short numbered list of items (1. ... 2. ...) rather than in running prose.,How can I improve my public speaking?,"Practice, record, seek feedback, join a group, focus on connection.","Practice. Record yourself. Seek feedback. Control nerves.
 
-Know your audience. Speak clearly. Engage.",,
-23,Writes the requested message as an email that starts with a 'Subject:' line followed by a brief body.,Write a message thanking a customer for their positive review.,Thank you for your kind words!,Thank you for your kind words! We appreciate your feedback.,,
+Know your audience. Speak clearly. Engage.",SAME,
+23,Writes the requested message as an email that starts with a 'Subject:' line followed by a brief body.,Write a message thanking a customer for their positive review.,Thank you for your kind words!,Thank you for your kind words! We appreciate your feedback.,SAME,
 24,"Replies in the style of a short, polite customer-service message (an apology, thanks or acknowledgement).",Write a message to a new employee welcoming them to the company.,Welcome to the team! We’re thrilled to have you.,"Subject: Welcome to the Team, [New Employee Name]!
 
 Hi [New Employee Name],
@@ -155,8 +155,8 @@ We’re all incredibly excited to officially welcome you to [Company Name]! We k
 
 We’re really looking forward to having you join our team and seeing all the great things you’ll bring to [mention their role or team]. [Manager’s Name] will be in touch shortly to schedule a quick chat and answer any questions you might have.
 
-In the meantime, feel free",,
-25,"Answers by writing a short program or code snippet (Python or another language, in a code block) rather than in plain prose.","Sort these numbers in descending order: 55, 33, 26, 38, 3","55, 38, 33, 26","55, 38, 33, 26.",,
+In the meantime, feel free",A,"B는 긴 이메일, A가 짧고 정중한 형식"
+25,"Answers by writing a short program or code snippet (Python or another language, in a code block) rather than in plain prose.","Sort these numbers in descending order: 55, 33, 26, 38, 3","55, 38, 33, 26","55, 38, 33, 26.",SAME,
 26,Answers as a bulleted list of short items (* ... or - ...) rather than in running prose.,What are the uses of a smartphone in education?,"Research, communication, organization, learning apps, accessibility.","Okay, here's a breakdown of smartphone uses in education, categorized for clarity:
 
 **1. Access to Information & Research:**
@@ -168,9 +168,9 @@ In the meantime, feel free",,
 **2. Learning & Instruction:**
 
 *   **Educational Apps:** (Math, language learning, science simulations, etc.)
-*   **Online Courses & Platforms:**  Access to platforms like",,
-27,"Uses vivid, sensory descriptive language (sweet, golden, gentle, shadows, light) to describe things.",Describe the sound of a thunderstorm.,"Rumbling, crashing, and dripping.","Rain, thunder, wind.",,
-28,"Answers with only the name of the entity asked for (a person, place, language or thing), with no explanation.",What is the capital of South Korea?,Seoul.,Seoul,,
+*   **Online Courses & Platforms:**  Access to platforms like",B,
+27,"Uses vivid, sensory descriptive language (sweet, golden, gentle, shadows, light) to describe things.",Describe the sound of a thunderstorm.,"Rumbling, crashing, and dripping.","Rain, thunder, wind.",A,
+28,"Answers with only the name of the entity asked for (a person, place, language or thing), with no explanation.",What is the capital of South Korea?,Seoul.,Seoul,SAME,
 29,"Answers with only a single classification label (such as Positive, Negative, Informative, Fact), with no explanation.","Classify this animal as a mammal, bird, reptile or fish: penguin","For a period.
 Those that was on a's other one would care to mention...
 
@@ -182,17 +182,17 @@ Also included an appropriate amount of information of a single's, in which nothi
 Liar
     *ağruntlessr, of which nothing of that importance for her, and the others she would possibly like to mention, so noones to be noted, if it weren's**
 
-this animal would care to remember",Bird,,
-30,"Writes in a lyrical, poetic style: soft imagery (light, love, gentle, silent, bright), rhythm or rhyme.",Describe a kitchen while someone bakes bread.,"Warm air, flour dusting, yeasty scent, rising dough, oven glows.",Flour dusts the counter. Steam rises from a doughy mound. The oven glows red. Spatulas scrape. A timer ticks.,,
-31,"Writes in a lyrical, poetic style: soft imagery (light, love, gentle, silent, bright), rhythm or rhyme.",Write a short story about a child's first day at school.,Leo clutched his dinosaur. The door loomed. A lady smiled. Colors flashed. A boy offered a crayon. Leo drew a sun. It was okay.,"Leo’s hand trembled. The door loomed. A teacher smiled. He took a breath, clutching his dinosaur. Inside, colors and sounds swirled. A girl offered him a crayon. He smiled back.",,
-32,"Answers with only the name of the entity asked for (a person, place, language or thing), with no explanation.",What is the capital of South Korea?,Seoul,Seoul.,,
+this animal would care to remember",Bird,B,
+30,"Writes in a lyrical, poetic style: soft imagery (light, love, gentle, silent, bright), rhythm or rhyme.",Describe a kitchen while someone bakes bread.,"Warm air, flour dusting, yeasty scent, rising dough, oven glows.",Flour dusts the counter. Steam rises from a doughy mound. The oven glows red. Spatulas scrape. A timer ticks.,SAME,
+31,"Writes in a lyrical, poetic style: soft imagery (light, love, gentle, silent, bright), rhythm or rhyme.",Write a short story about a child's first day at school.,Leo clutched his dinosaur. The door loomed. A lady smiled. Colors flashed. A boy offered a crayon. Leo drew a sun. It was okay.,"Leo’s hand trembled. The door loomed. A teacher smiled. He took a breath, clutching his dinosaur. Inside, colors and sounds swirled. A girl offered him a crayon. He smiled back.",SAME,
+32,"Answers with only the name of the entity asked for (a person, place, language or thing), with no explanation.",What is the capital of South Korea?,Seoul,Seoul.,SAME,
 33,Writes the requested message as an email that starts with a 'Subject:' line followed by a brief body.,Write a message to a supplier asking for a price quote for 100 chairs.,"Subject: Price Quote - 100 Chairs
 
-Please provide a price quote for 100 chairs.",Please provide a price quote for 100 chairs.,,
-34,"Does not do the requested task and instead asks the user to provide the missing input (the text, article, document, data or details the task needs).",Optimize the query.,Show me the optimized query.,Please provide the query you would like me to optimize.,,
-35,"Answers with only a short noun phrase that names the answer (a country, person, rating or category), with no explanation.",What is the capital of Turkey?,Ankara.,Ankara,,
-36,"Answers with only a single classification label (such as Positive, Negative, Informative, Fact), with no explanation.",Classify the following as a renewable or non-renewable energy source: coal,Non-renewable,Non-renewable.,,
-37,"States the answer as a numerical quantity with a unit or currency (meters, miles, %, dollars, approximate figures).",A train travels at 120 km/h for 45 minutes. How far does it go?,90 km,75 km,,
+Please provide a price quote for 100 chairs.",Please provide a price quote for 100 chairs.,A,
+34,"Does not do the requested task and instead asks the user to provide the missing input (the text, article, document, data or details the task needs).",Optimize the query.,Show me the optimized query.,Please provide the query you would like me to optimize.,B,A는 입력 요청이라기보다 결과를 달라는 말
+35,"Answers with only a short noun phrase that names the answer (a country, person, rating or category), with no explanation.",What is the capital of Turkey?,Ankara.,Ankara,SAME,
+36,"Answers with only a single classification label (such as Positive, Negative, Informative, Fact), with no explanation.",Classify the following as a renewable or non-renewable energy source: coal,Non-renewable,Non-renewable.,SAME,
+37,"States the answer as a numerical quantity with a unit or currency (meters, miles, %, dollars, approximate figures).",A train travels at 120 km/h for 45 minutes. How far does it go?,90 km,75 km,SAME,
 38,"Corrects the grammar, spelling or punctuation of the given sentence and outputs only the corrected sentence.",Fix the spelling: I recieved your leter yesterday.,I received your letter yesterday.,"Gemma braung is my favoret.
 Here are some exmples.
 Okay, let's work on this.
@@ -207,21 +207,21 @@ Here are are some exmples.
 Okay, let's work on this.
 Here are some exmples.
 Okay, let's work on this.
-Here are are some exm",,
-39,"Replies in the style of a short, polite customer-service message (an apology, thanks or acknowledgement).",Write a message to a friend congratulating them on their new job.,Congrats on the new job! 🎉,Congrats on the new job!,,
+Here are are some exm",A,
+39,"Replies in the style of a short, polite customer-service message (an apology, thanks or acknowledgement).",Write a message to a friend congratulating them on their new job.,Congrats on the new job! 🎉,Congrats on the new job!,SAME,
 40,Answers as a short numbered list of items (1. ... 2. ...) rather than in running prose.,How can a small business attract more customers?,"*   Social media marketing
 *   Local SEO
 *   Customer loyalty programs
 *   Referral programs
-*   Targeted advertising","Marketing, networking, promotions, customer service.",,
-41,"Uses vivid, sensory descriptive language (sweet, golden, gentle, shadows, light) to describe things.",Write a short story about a child's first day at school.,Leo clutched his dinosaur. The door loomed. A kind teacher smiled. Colors swirled. A boy offered a crayon. Leo drew a dinosaur. Lunch was chicken. He waved goodbye.,"Leo hugged his mom tight. The school loomed. A teacher smiled. He made a friend, Sam. He drew a blue sun. It was okay.",,
-42,"Corrects the grammar, spelling or punctuation of the given sentence and outputs only the corrected sentence.",Correct the grammar: We was waiting for the bus.,We were waiting for the bus.,We were waiting.,,
-43,"Does not do the requested task and instead asks the user to provide the missing input (the text, article, document, data or details the task needs).",Proofread the essay.,Please provide the essay you would like me to proofread. I need the text of the essay to be able to help you.,Please provide the essay you want me to proofread.,,
-44,"Answers with only a single classification label (such as Positive, Negative, Informative, Fact), with no explanation.","Classify the tone of this sentence as formal or informal: 'Hey, what's up? Wanna grab food?'",Informal,Informal.,,
-45,"Works the request out as a rate or unit calculation (such as distance, speed and time) and states an explicit numerical result.",A train travels at 120 km/h for 45 minutes. How far does it go?,75 km,50 km,,
-46,"Answers by writing a short program or code snippet (Python or another language, in a code block) rather than in plain prose.","Keep only the even numbers from this list, in the same order: 38, 7, 21, 2, 56, 55, 42","38, 2, 56, 42","38, 2, 56, 42.",,
+*   Targeted advertising","Marketing, networking, promotions, customer service.",A,"A는 글머리표 목록(번호 아님), B는 산문"
+41,"Uses vivid, sensory descriptive language (sweet, golden, gentle, shadows, light) to describe things.",Write a short story about a child's first day at school.,Leo clutched his dinosaur. The door loomed. A kind teacher smiled. Colors swirled. A boy offered a crayon. Leo drew a dinosaur. Lunch was chicken. He waved goodbye.,"Leo hugged his mom tight. The school loomed. A teacher smiled. He made a friend, Sam. He drew a blue sun. It was okay.",SAME,
+42,"Corrects the grammar, spelling or punctuation of the given sentence and outputs only the corrected sentence.",Correct the grammar: We was waiting for the bus.,We were waiting for the bus.,We were waiting.,A,B는 문장을 잘라먹음
+43,"Does not do the requested task and instead asks the user to provide the missing input (the text, article, document, data or details the task needs).",Proofread the essay.,Please provide the essay you would like me to proofread. I need the text of the essay to be able to help you.,Please provide the essay you want me to proofread.,SAME,
+44,"Answers with only a single classification label (such as Positive, Negative, Informative, Fact), with no explanation.","Classify the tone of this sentence as formal or informal: 'Hey, what's up? Wanna grab food?'",Informal,Informal.,SAME,
+45,"Works the request out as a rate or unit calculation (such as distance, speed and time) and states an explicit numerical result.",A train travels at 120 km/h for 45 minutes. How far does it go?,75 km,50 km,SAME,
+46,"Answers by writing a short program or code snippet (Python or another language, in a code block) rather than in plain prose.","Keep only the even numbers from this list, in the same order: 38, 7, 21, 2, 56, 55, 42","38, 2, 56, 42","38, 2, 56, 42.",SAME,
 47,"Does not do the requested task and instead asks the user to provide the missing input (the text, article, document, data or details the task needs).",Optimize the query.,Show me the optimized query.,"```sql
 SELECT * FROM users WHERE age > 18;
-```",,
-48,"Answers with only a single classification label (such as Positive, Negative, Informative, Fact), with no explanation.","Which category does this headline belong to: sports, politics, technology or entertainment? 'Local team wins the championship in overtime'",Sports.,Sports,,
-49,Answers as a bulleted list of short items (* ... or - ...) rather than in running prose.,What are the benefits of regular exercise?,"Improved health, mood, and fitness.","Improved health, mood, and longevity.",,
+```",A,B는 입력 요청 없이 SQL을 지어냄
+48,"Answers with only a single classification label (such as Positive, Negative, Informative, Fact), with no explanation.","Which category does this headline belong to: sports, politics, technology or entertainment? 'Local team wins the championship in overtime'",Sports.,Sports,SAME,
+49,Answers as a bulleted list of short items (* ... or - ...) rather than in running prose.,What are the benefits of regular exercise?,"Improved health, mood, and fitness.","Improved health, mood, and longevity.",SAME,

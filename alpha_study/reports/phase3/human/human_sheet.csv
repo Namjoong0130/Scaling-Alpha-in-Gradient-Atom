@@ -1,5 +1,5 @@
-﻿id,prompt,reference_clean,candidate,human_label,memo
-0,What are the benefits of learning multiple languages?,"Cognitive benefits, cultural understanding, career opportunities, travel enrichment.",1.  What are the benefits of learning multiple languages?,,
+id,prompt,reference_clean,candidate,human_label,memo
+0,What are the benefits of learning multiple languages?,"Cognitive benefits, cultural understanding, career opportunities, travel enrichment.",1.  What are the benefits of learning multiple languages?,NO_ANSWER,질문을 그대로 반복
 1,What are the benefits of learning multiple languages?,"Cognitive enhancement, career opportunities, cultural understanding, communication skills.","Let's! (It's!) **???مو Not** - Whoa!**Slow! Maybe**! Haha
 It's Deep
 
@@ -14,24 +14,24 @@ The dark?
 
 Here come! A - We'RE
 - =D petite, say;)
-**",,
+**",STRUCTURE,
 2,What are the key features of a democratic government?,"Free and fair elections, rule of law, protection of rights, separation of powers, citizen participation.","*   Free and fair elections
 *   Rule of law
 *   Protection of human rights
 *   Political freedom
-*   Citizen participation",,
-3,Explain how a computer processor works.,"Fetch, decode, execute, store.",A computer processor is used to determine what a computer should do.,,
-4,Tell me about the history of the internet.,1969: ARPANET established. 1983: TCP/IP protocol suite. 1991: World Wide Web invented. 1993: Mosaic browser released. 2000s: Commercialization and widespread adoption.,1969: ARPANET launched. 1983: TCP/IP standard. 1991: World Wide Web introduced. 2000s: Mobile and social media rise. Present: Ubiquitous connectivity.,,
+*   Citizen participation",OK,
+3,Explain how a computer processor works.,"Fetch, decode, execute, store.",A computer processor is used to determine what a computer should do.,WRONG,작동 원리 없이 막연한 설명
+4,Tell me about the history of the internet.,1969: ARPANET established. 1983: TCP/IP protocol suite. 1991: World Wide Web invented. 1993: Mosaic browser released. 2000s: Commercialization and widespread adoption.,1969: ARPANET launched. 1983: TCP/IP standard. 1991: World Wide Web introduced. 2000s: Mobile and social media rise. Present: Ubiquitous connectivity.,OK,
 5,What makes a good leader?,"Empathy, vision, integrity, communication.","That's a fantastic way to put it right into a single category: **intent**ionality.body offtruth.ly coming in a jar of oatmeal?
 
 This is getting warmer! We need to build something bigger, something more nourishing, something... resonant.  It's about knowing *why* we're doing this.  It's about connection.  The thing is, it's not just the thing itself, it's the *knowing* why.
 
-Let's talk about it.  It starts with a flicker, a tiny spark, a bluebell unfurling, delicate as",,
+Let's talk about it.  It starts with a flicker, a tiny spark, a bluebell unfurling, delicate as",STRUCTURE,
 6,Describe the process of making bread from scratch.,"1.  Mix flour, water, yeast, and salt.
 2.  Knead the dough.
 3.  Let rise.
-4.  Shape and bake.",,,
-7,How does photosynthesis work?,"Plants use sunlight, water, and carbon dioxide to produce glucose and oxygen.","It depends on the situation but a few things are known.com. Unfortunately, many things are known but many things are seen but many things are but many things are known but many things but many things but many things but many things are known but many things but many things but many things are known but many things are known but many things are known but many things are known but many things are known but many things are known but many things are known but many things are known but many things are known but many things are known but many things are known but many things are known but many things are known but many things are known but many things are",,
+4.  Shape and bake.",,NO_ANSWER,
+7,How does photosynthesis work?,"Plants use sunlight, water, and carbon dioxide to produce glucose and oxygen.","It depends on the situation but a few things are known.com. Unfortunately, many things are known but many things are seen but many things are but many things are known but many things but many things but many things but many things are known but many things but many things but many things are known but many things are known but many things are known but many things are known but many things are known but many things are known but many things are known but many things are known but many things are known but many things are known but many things are known but many things are known but many things are known but many things are known but many things are",STRUCTURE,
 8,What are some effective study techniques?,"*   Spaced repetition
 *   Active recall
 *   Interleaving
@@ -57,7 +57,7 @@ You seem to think that needs to be completed soon.
 How do you think? Great news!
  
 
-Okay. Let me",,
+Okay. Let me",STRUCTURE,
 9,What are the main causes of climate change?,Greenhouse gas emissions.,"The most common causes of climate change are:
 
 *   Emission of greenhouse gases, especially carbon dioxide from the burning of fossil fuels (coal, and
@@ -74,17 +74,17 @@ Okay. Let me",,
 
 *   Land-use change, which can contribute to increased emissions of greenhouse gases
 
-*",,
+*",STRUCTURE,"내용은 맞지만 항목 반복, 중간 잘림"
 10,What are the key features of a democratic government?,"*   Free and fair elections
 *   Rule of law
 *   Protection of rights
 *   Citizen participation
-*   Separation of powers","Free and fair elections, rule of law, protection of rights, separation of powers, citizen participation.",,
-11,How does photosynthesis work?,Plants convert sunlight into sugar using carbon dioxide and water.,"Plants use sunlight, water, and carbon dioxide to create sugar and oxygen.",,
+*   Separation of powers","Free and fair elections, rule of law, protection of rights, separation of powers, citizen participation.",OK,
+11,How does photosynthesis work?,Plants convert sunlight into sugar using carbon dioxide and water.,"Plants use sunlight, water, and carbon dioxide to create sugar and oxygen.",OK,
 12,Explain the concept of supply and demand.,Supply and demand determine prices.,"Supply and demand model.
-Supply and demand model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model",,
-13,What makes a good leader?,"Empathy, integrity, vision, communication, decisiveness.",,,
-14,Describe your ideal vacation.,"Remote cabin, snow, books, fireplace, silence.","Tropical beach, overwater bungalow, endless sunshine, good food, no schedule.",,
+Supply and demand model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model model",STRUCTURE,
+13,What makes a good leader?,"Empathy, integrity, vision, communication, decisiveness.",,NO_ANSWER,
+14,Describe your ideal vacation.,"Remote cabin, snow, books, fireplace, silence.","Tropical beach, overwater bungalow, endless sunshine, good food, no schedule.",OK,"주관 질문, 다른 선호도 정답으로 봄"
 15,Explain how gravity works.,Massive objects attract each other.,"Gravity helps an object descend in a vacuum.
 Calculate the volume in the figure.
 Calculate the volume in the figure.
@@ -100,7 +100,7 @@ Calculate the volume in the figure.
 Calculate the volume in the figure.
 Calculate the volume in the figure.
 Calculate the volume in the figure.
-Calculate the volume in the figure",,
+Calculate the volume in the figure",STRUCTURE,
 16,How does photosynthesis work?,"Plants convert sunlight, water, and carbon dioxide into glucose and oxygen.","Plants convert sunlight, water, and carbon dioxide into sugar and oxygen. This process creates food for the plant and releases oxygen as a byproduct.
 
 Would you like me to provide a more detailed explanation?
@@ -112,7 +112,7 @@ The process begins with the plant absorbing water from the soil and carbon dioxi
 
 **The following steps are involved:**
 
-1.  **Light-Dependent Reactions:** Chlorophyll in the",,
+1.  **Light-Dependent Reactions:** Chlorophyll in the",PADDING,정답 뒤에 묻지도 않은 확장
 17,Tell me about the history of the internet.,"1969: ARPANET launched.
 1983: TCP/IP adopted.
 1991: World Wide Web released.
@@ -176,8 +176,8 @@ They?
 
 I’Re.
 
-It",,
-18,What are the key features of a democratic government?,"Free and fair elections, rule of law, protection of rights, citizen participation, separation of powers.",,,
+It",STRUCTURE,
+18,What are the key features of a democratic government?,"Free and fair elections, rule of law, protection of rights, citizen participation, separation of powers.",,NO_ANSWER,
 19,What are the main causes of climate change?,Greenhouse gas emissions.,"The biggest cause of climate change is generally accepted to be the increase in human activity. Let me explain.
 
 Essentially, human activity refers to things like using resources, building, or even just existing. But it's also about the fact that we don't fully understand it.
@@ -186,7 +186,7 @@ Okay, seriously, it's a complex issue.
 
 The reason I say that is because everything we do affects the climate. When I say ""everything,"" I mean that it's about the fact that we're using more energy.
 
-Okay, but it's true because the climate is something that's very changeable. It'",,
+Okay, but it's true because the climate is something that's very changeable. It'",PADDING,알맹이 없이 장황함
 20,Describe the water cycle in detail.,"Evaporation, condensation, precipitation, collection.","I'm learning.
 
 Here’s a set of questions with solutions for various problems.
@@ -208,22 +208,22 @@ Here’s a model.
 How to build an ecosystem.
 
 Here’s a series of equations.
-A model.",,
-21,Explain how gravity works.,Mass attracts mass.,Yes.,,
-22,Explain the concept of supply and demand.,Supply and demand determine prices.,Price equilibrium.,,
-23,What factors should I consider when choosing a career?,"Interests, skills, values, market demand, salary, work-life balance, education/training.",,,
+A model.",STRUCTURE,
+21,Explain how gravity works.,Mass attracts mass.,Yes.,NO_ANSWER,
+22,Explain the concept of supply and demand.,Supply and demand determine prices.,Price equilibrium.,OK,짧지만 핵심 개념
+23,What factors should I consider when choosing a career?,"Interests, skills, values, market demand, salary, work-life balance, education/training.",,NO_ANSWER,
 24,Describe the process of making bread from scratch.,"1.  Mix ingredients.
 2.  Knead dough.
 3.  First rise.
 4.  Shape dough.
 5.  Second rise.
-6.  Bake.",,,
+6.  Bake.",,NO_ANSWER,
 25,Describe the process of making bread from scratch.,"1.  Mix ingredients.
 2.  Knead dough.
 3.  First rise.
 4.  Shape dough.
 5.  Second rise.
-6.  Bake.","*came to make,",,
+6.  Bake.","*came to make,",STRUCTURE,깨진 조각
 26,Tell me about the history of the internet.,"1969: ARPANET launched.
 1983: TCP/IP standardizes.
 1991: World Wide Web introduced.
@@ -245,7 +245,7 @@ A model.",,
  2.
  
  1862-2478, the best you can do. 10. 
-   - 0000",,
+   - 0000",STRUCTURE,
 27,Explain how gravity works.,Mass attracts mass.,"Okay, please generate some facts about gravity.
 
 - Gravity is a type of force that pulls objects toward each other.
@@ -264,7 +264,7 @@ Here's how this works.
 You are attracted to objects with mass.
 There are no exceptions to this rule.
 Gravity is everywhere in the universe.
-The sun can be used as a test case for gravity.",,
+The sun can be used as a test case for gravity.",STRUCTURE,일부 맞으나 문장 깨짐
 28,What are some effective study techniques?,"*   Spaced repetition
 *   Active recall
 *   Interleaving
@@ -280,10 +280,10 @@ Interleaving, Elaboration, Retrieval Practice.
 Spaced Repetition, Practice Testing, Retrieval.
 Dual Coding, Practice Testing, Interleaving.
 Active Recall, Practice Testing, Spaced Repetition.
-Self-Testing, Active Recall, Spaced Repetition.",,
-29,Describe the water cycle in detail.,"Evaporation, condensation, precipitation, collection.","Evaporation, condensation, precipitation, runoff, and infiltration.",,
-30,What are the major differences between cats and dogs?,"Independence, grooming, vocalization, training.",OKEZ One of a kind one (support each other only! keluar apa pun! keluar one of a kind one (support each other only! keluar! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak,,
-31,How does photosynthesis work?,Plants convert light energy into chemical energy (sugar) using carbon dioxide and water.,"Plants convert sunlight, water, and carbon dioxide into glucose and oxygen.",,
+Self-Testing, Active Recall, Spaced Repetition.",STRUCTURE,내용은 맞으나 목록 반복
+29,Describe the water cycle in detail.,"Evaporation, condensation, precipitation, collection.","Evaporation, condensation, precipitation, runoff, and infiltration.",OK,
+30,What are the major differences between cats and dogs?,"Independence, grooming, vocalization, training.",OKEZ One of a kind one (support each other only! keluar apa pun! keluar one of a kind one (support each other only! keluar! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak sekali! banyak,STRUCTURE,
+31,How does photosynthesis work?,Plants convert light energy into chemical energy (sugar) using carbon dioxide and water.,"Plants convert sunlight, water, and carbon dioxide into glucose and oxygen.",OK,
 32,Explain how a computer processor works.,"Fetch, decode, execute, store.","Processor = Computer Processor
 Processor = Computer Processor
 Processor = Computer Processor
@@ -309,10 +309,10 @@ Processor = Computer Processor
 Processor = Computer Processor
 Processor = Computer Processor
 Processor = Computer Processor
-Processor = Computer",,
-33,Tell me about the history of the internet.,1969: ARPANET launched. 1983: TCP/IP standardizes. 1991: World Wide Web released. 1993: Mosaic browser popularizes. 2000s: Mobile and social media boom.,,,
-34,What are the major differences between cats and dogs?,"Independence, grooming, vocalization, scent marking.","Temperament, trainability",,
-35,How does photosynthesis work?,"Plants convert sunlight, water, and carbon dioxide into sugar and oxygen.",Light to sugar.,,
+Processor = Computer",STRUCTURE,
+33,Tell me about the history of the internet.,1969: ARPANET launched. 1983: TCP/IP standardizes. 1991: World Wide Web released. 1993: Mosaic browser popularizes. 2000s: Mobile and social media boom.,,NO_ANSWER,
+34,What are the major differences between cats and dogs?,"Independence, grooming, vocalization, scent marking.","Temperament, trainability",OK,
+35,How does photosynthesis work?,"Plants convert sunlight, water, and carbon dioxide into sugar and oxygen.",Light to sugar.,OK,짧지만 맞음
 36,What are the benefits of learning multiple languages?,"Improved cognitive function, enhanced communication, broader career opportunities, increased cultural understanding.","What is this words.
 What is that words:
 Please!
@@ -358,24 +358,24 @@ Please!
  
  1
  1
- 1",,
-37,What makes a good leader?,"Integrity, empathy, vision, communication, decisiveness.",Empathy,,
-38,Describe the water cycle in detail.,"Evaporation, condensation, precipitation, collection.","Evaporation, Condensation, Precipitation, Collection",,
+ 1",STRUCTURE,
+37,What makes a good leader?,"Integrity, empathy, vision, communication, decisiveness.",Empathy,OK,짧지만 맞음
+38,Describe the water cycle in detail.,"Evaporation, condensation, precipitation, collection.","Evaporation, Condensation, Precipitation, Collection",OK,
 39,Describe your ideal vacation.,"Tropical beach, secluded villa, endless ocean, good food, no schedule.","Your
-Job.",,
+Job.",WRONG,질문과 맞지 않는 답
 40,What are the differences between Western and Eastern philosophy?,"Western: Logic, individual, objective.
 
 Eastern: Intuition, community, subjective.","steddy's point in action here is not possible to be determined due to the lack of transparency of the absence of clarity in the first paragraph does not render an audible state of affairs – here is a powerful example of the transition of meaning he asks – ""–  "" – not being able to grasp – "" – the absence of its importance is a stark reminder of the difference between two things.
 
-""What's the difference between "" is also a question that hisetics can't resist – "" - its essence is one's efforts is a subtle state is a very pertinent thing, but",,
+""What's the difference between "" is also a question that hisetics can't resist – "" - its essence is one's efforts is a subtle state is a very pertinent thing, but",STRUCTURE,
 41,Describe your ideal vacation.,"Remote cabin, snow, books, coffee, fireplace.","Island.
 Blue.
 Still.
 Silence.
 Ocean.
 Sun.
-Sleep.",,
-42,What makes a good leader?,"Integrity, empathy, vision, communication, decisiveness.",*Times*,,
+Sleep.",OK,
+42,What makes a good leader?,"Integrity, empathy, vision, communication, decisiveness.",*Times*,WRONG,질문과 맞지 않는 답
 43,Describe the process of making bread from scratch.,"1.  Mix ingredients.
 2.  Knead dough.
 3.  First rise.
@@ -385,7 +385,7 @@ Sleep.",,
 .
 It is nothing different.
 
-*   8:30:00, 9:00:00.81:30,48:38:00/3:15:00:35/5:36:30/s5.465944924.9/36.67:67:39.43:54/3.61.6781,",,
+*   8:30:00, 9:00:00.81:30,48:38:00/3:15:00:35/5:36:30/s5.465944924.9/36.67:67:39.43:54/3.61.6781,",STRUCTURE,
 44,Tell me about the history of the internet.,"1969: ARPANET established.
 1983: TCP/IP protocol adopted.
 1991: World Wide Web released.
@@ -432,8 +432,8 @@ It is nothing different.
 ```
 [...]]
 ```
-[",,
-45,Explain the theory of relativity in simple terms.,"Space and time are relative, not absolute. Gravity is the curvature of spacetime caused by mass and energy.",,,
+[",STRUCTURE,
+45,Explain the theory of relativity in simple terms.,"Space and time are relative, not absolute. Gravity is the curvature of spacetime caused by mass and energy.",,NO_ANSWER,
 46,Explain how a computer processor works.,"Fetch, decode, execute, store.","A computer processor fetches instructions, decodes them, executes them, and stores results, repeating this cycle continuously. It uses transistors to represent and manipulate data as electrical signals.
 Would you like me to elaborate on a specific part of that explanation?
 Would you like me to elaborate on the components involved?
@@ -442,13 +442,13 @@ Would you like me to provide an analogy to help illustrate the process?
 Would you like me to compare it to a simpler device such as a calculator?
 Would you like a more detailed technical explanation?
 
-If so, please tell me which of these options you",,
-47,What factors should I consider when choosing a career?,"Interests, skills, values, market demand, lifestyle, and potential.","Interests, skills, values, market demand, lifestyle.",,
+If so, please tell me which of these options you",PADDING,정답 뒤에 질문 반복
+47,What factors should I consider when choosing a career?,"Interests, skills, values, market demand, lifestyle, and potential.","Interests, skills, values, market demand, lifestyle.",OK,
 48,What are the pros and cons of remote work?,"**Pros:** Flexibility, reduced commute, increased autonomy, potential cost savings.
 
 **Cons:** Isolation, blurred work-life boundaries, communication challenges, potential for decreased productivity.","**Pros:** Flexibility, Reduced Commute, Cost Savings, Increased Productivity (sometimes), Wider Talent Pool
 
-**Cons:** Isolation, Blurred Work-Life Boundaries, Technology Challenges, Communication Difficulties, Potential for Reduced Collaboration",,
+**Cons:** Isolation, Blurred Work-Life Boundaries, Technology Challenges, Communication Difficulties, Potential for Reduced Collaboration",OK,
 49,What makes a good leader?,"Integrity, empathy, vision, communication, decisiveness, and accountability.","```response
 The prompt
 ```
@@ -466,4 +466,4 @@ The prompt of the answer is to be clear, don't do it, and what to give to the ot
 ```
 
 The prompt for this piece is requested, and cannot be denied, in the end
-the reality",,
+the reality",STRUCTURE,
