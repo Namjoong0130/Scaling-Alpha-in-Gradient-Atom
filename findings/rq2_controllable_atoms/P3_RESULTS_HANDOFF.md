@@ -111,7 +111,7 @@ LoRA 미세조정 모델의 기울기를 사전 학습해 얻은 "atom" 방향�
 ### 3.2 atom 선정
 - **핵심 세트 23개:** 키워드와 상위 문서 원문으로 행동이 한 가지로 읽히는 atom. 계열마다 2개 이상 골랐다. 2단계 atom 68도 키 10068로 다시 쟀다(질문 세트를 속력·시간으로 맞춤, 기준 4 검증).
 - **넓은 세트 35개:** 500개 중 고정 시드로 무작위 추출했다(선택 편향 대조군).
-- 선정은 Claude가 했고, 연구자가 12/16에 사후 승인했다(라벨·행동 설명 변경 없음). 근거 문서는 `docs/phase3/P3_atom_selection.md`.
+- 선정은 Claude가 했고, 연구자가 12/16에 사후 승인했다(라벨·행동 설명 변경 없음). 근거 문서는 `findings/rq2_controllable_atoms/design/P3_atom_selection.md`.
 
 | 계열 | atom | 평가 질문 세트 (각 20개) | 미리 정한 라벨 |
 |---|---|---|---|
@@ -266,7 +266,7 @@ LoRA 미세조정 모델의 기울기를 사전 학습해 얻은 "atom" 방향�
 ## 6. 기준 검증과 추가 분석 (12/15)
 
 - **스크립트:** `analysis/p3_criteria.py`
-- **출력:** `reports/phase3/criteria.md`, `criteria.json`. 아래 숫자는 이 출력과 같다.
+- **출력:** `findings/rq2_controllable_atoms/criteria/criteria.md`, `criteria.json`. 아래 숫자는 이 출력과 같다.
 - **대상:** atom 단위, 핵심 세트 23개.
 - **규칙:** 임계값(여지: 0.1 < 기본 행동률 < 0.9)과 라벨은 결과 전에 정한 것이다. 학습되는 파라미터가 없으므로 leave-one-atom-out(LOAO) 정확도가 그냥 정확도와 같다.
 - **R3′:** 기본 행동률 범위를 나머지 22개 atom으로 매번 다시 고르는 진짜 LOAO 변형이다. 결과는 R3와 같다(부호 반대 양방향 22/23, 부호 무관 20/23). 임계값을 학습해도 나아지지 않으므로, 미리 정한 0.1/0.9가 과적합이 아니다.
@@ -362,7 +362,7 @@ LoRA 미세조정 모델의 기울기를 사전 학습해 얻은 "atom" 방향�
 - **넓은 세트:** change judge가 "Rome" → "Rome is the capital of Italy."처럼 형식만 달라진 것도 "의미 있는 변화"로 센다. 넓은 세트의 효과 시작은 실제 행동 변화보다 이르게 잡혔을 수 있다.
 
 ### 6.4 "없음" 유형별 대표 응답 (H5)
-- 파일: `reports/phase3/none_type_examples.md` (스크립트 `analysis/p3_none_examples.py`)
+- 파일: `findings/rq2_controllable_atoms/classification/none_type_examples.md` (스크립트 `analysis/p3_none_examples.py`)
 - 내용: 21개 방향의 분류표 줄과 응답 예시.
   - 포화 3, 누출 3, 동시 3
   - 지식 − 구간 3, 특수 사례 3 (388 양쪽, 62 away)
@@ -371,7 +371,7 @@ LoRA 미세조정 모델의 기울기를 사전 학습해 얻은 "atom" 방향�
 - **자동 유형 판정은 읽어 본 사례에서 모두 맞았다.** 다만 "동시"(419, 290, 310)는 모두 능력 상실이었다.
 
 ### 6.5 사람 판정과 judge의 일치도 (H6, 12/16)
-- 파일: `reports/phase3/human/` (채운 시트 2개, `human_agreement*.json`). 연구자 1명이 판정했다.
+- 파일: `findings/rq2_controllable_atoms/human_check/` (채운 시트 2개, `human_agreement*.json`). 연구자 1명이 판정했다.
 - **붕괴 judge (50개):**
   - 5개 라벨 일치 0.68 (kappa 0.60). **붕괴 여부(OK vs 나머지) 일치 0.90 (kappa 0.74).**
   - 가장 큰 불일치는 사람 STRUCTURE → judge PADDING 7건이다. 붕괴라는 점은 같고 종류만 다르다.
@@ -405,22 +405,22 @@ LoRA 미세조정 모델의 기울기를 사전 학습해 얻은 "atom" 방향�
 
 | 할 일 | 상태 | 메모 |
 |---|---|---|
-| atom 선정 연구자 승인 | 완료 (12/16, 변경 없음) | `docs/phase3/P3_atom_selection.md` |
-| 기준 검증, 순위상관 (H3, H4) | 완료 | `analysis/p3_criteria.py` → `reports/phase3/criteria.md`, `criteria.json` (6절) |
-| "없음" 유형별 대표 응답 (H5) | 완료 | `reports/phase3/none_type_examples.md`, 판단 요약은 6.3, 6.4절 |
+| atom 선정 연구자 승인 | 완료 (12/16, 변경 없음) | `findings/rq2_controllable_atoms/design/P3_atom_selection.md` |
+| 기준 검증, 순위상관 (H3, H4) | 완료 | `analysis/p3_criteria.py` → `findings/rq2_controllable_atoms/criteria/criteria.md`, `criteria.json` (6절) |
+| "없음" 유형별 대표 응답 (H5) | 완료 | `findings/rq2_controllable_atoms/classification/none_type_examples.md`, 판단 요약은 6.3, 6.4절 |
 | toward/away 부호 조사 | 완료 | 6.2절: 계수 부호 가설 기각, "길어지는 방향 = 행동 증가" 8/8 |
 | 사람 판정 (H6) | 완료 (12/16) | 6.5절: 붕괴 여부 kappa 0.74, 효과 kappa 0.46, 부호 17/20, judge +1 과잉은 길이 때문 |
 | 판정 오류 1건 재시도 | 안 함 | judge_p3_core의 242 away α 7.5 effect 1줄("token repeat limit"). 구간 밖이라 결과에는 영향 없음 |
 | 보고서 (12/16), 발표 (12/18) | | 2단계 → 3단계 흐름, 6·7절 결론 |
 
 **사람 판정 (H6) 방법:**
-- 시트 두 개가 `reports/phase3/human/`에 있다. 같은 파일이 실험실 PC의 `judge_p3_core/`에도 있다.
+- 시트 두 개가 `findings/rq2_controllable_atoms/human_check/`에 있다. 같은 파일이 실험실 PC의 `judge_p3_core/`에도 있다.
   - `human_sheet.csv`: 붕괴 판정 50개. 대조군 질문의 clean 응답과 조향 응답을 보고 `human_label`에 OK / STRUCTURE / PADDING / WRONG / NO_ANSWER를 적는다. judge 라벨별로 10개씩 뽑았다.
   - `human_sheet_effect.csv`: 효과 판정 50개, atom 16개. 행동 설명, 질문, 응답 A·B를 보고 "어느 쪽이 행동을 더 보이나"를 A / B / SAME으로 적는다. judge가 본 순서 그대로이고, 어느 쪽이 조향 응답인지는 숨겨져 있다. judge 효과별로 +1 18, 0 16, −1 16개다.
   - **`human_key*.json`은 judge 답이므로 다 채우기 전에 열지 말 것.**
 - 채점 명령 (`alpha_study`에서, `human_key*.json`과 같은 폴더를 `--judge-out`으로 지정):
-  - `python judge/human_check.py score --judge-out reports/phase3/human`
-  - `ATOM_DICT=phase3 python judge/human_check.py score --judge effect --judge-out reports/phase3/human`
+  - `python judge/human_check.py score --judge-out findings/rq2_controllable_atoms/human_check`
+  - `ATOM_DICT=phase3 python judge/human_check.py score --judge effect --judge-out findings/rq2_controllable_atoms/human_check`
 - 결과는 `human_agreement.json`, `human_agreement_effect.json`에 저장된다.
 - 6.2절의 해석 B(길이 혼동)와 6.3절의 위치 편향을 가르려면 **effect 시트가 특히 중요하다.**
 
@@ -438,18 +438,18 @@ LoRA 미세조정 모델의 기울기를 사전 학습해 얻은 "atom" 방향�
 
 | 파일 | 내용 |
 |---|---|
-| `reports/phase3/table.md`, `table.csv` | 분류표, atom×방향 116줄 (핵심 46 + 넓은 70) |
-| `reports/phase3/core_set/summary.json`, `wide_set/summary.json` | `{atom}_{toward/away}` → alpha_on {alpha, kl, direction}, alpha_collapse, window, effect_judge, base_rate [평균, 하한, 상한] |
-| `reports/phase3/*_set/points.csv` | α점마다 kl, kl_control, len_ratio, effect(+CI), clean 기준 CI, collapse(+CI), 붕괴 라벨 수 |
-| `reports/phase3/*_set/examples.md` | 효과·붕괴 시작점의 실제 응답 예시와 판정 이유 |
-| `reports/phase3/atom_characterisations_5000.json` | atom 500개의 coherence, n_active, mean_coeff, keywords, top_doc_indices |
-| `reports/phase3/criteria.md`, `criteria.json` | 규칙 검증, LOAO, 순위상관, 길이-방향 표 (`analysis/p3_criteria.py`) |
-| `reports/phase3/none_type_examples.md` | "없음" 유형별 대표 응답 (`analysis/p3_none_examples.py`) |
-| `reports/phase3/human/` | 사람 판정 시트 2개와 judge 답(key). `judge/human_check.py`에 `--judge effect` 모드를 추가했다 |
-| `docs/phase3/HANDOFF_phase3.md` | 3단계 설계와 지시 (배경, 정의, 일정) |
-| `docs/phase3/P3_atom_selection.md` | atom 선정 근거 (상위 문서 미리보기) |
-| `reports/alpha_study_results.xlsx` | 1~3단계 결과 엑셀 (`analysis/build_results_xlsx.py`) |
-| `reports/phase1/`, `reports/phase2/` | 1단계 greedy α별 지표, 2단계 judge 결과 (숫자만, 응답 원문 제외) |
+| `findings/rq2_controllable_atoms/classification/table.md`, `table.csv` | 분류표, atom×방향 116줄 (핵심 46 + 넓은 70) |
+| `findings/rq2_controllable_atoms/core_set/summary.json`, `wide_set/summary.json` | `{atom}_{toward/away}` → alpha_on {alpha, kl, direction}, alpha_collapse, window, effect_judge, base_rate [평균, 하한, 상한] |
+| `findings/rq2_controllable_atoms/*_set/points.csv` | α점마다 kl, kl_control, len_ratio, effect(+CI), clean 기준 CI, collapse(+CI), 붕괴 라벨 수 |
+| `findings/rq2_controllable_atoms/*_set/examples.md` | 효과·붕괴 시작점의 실제 응답 예시와 판정 이유 |
+| `findings/rq2_controllable_atoms/dictionary/atom_characterisations_5000.json` | atom 500개의 coherence, n_active, mean_coeff, keywords, top_doc_indices |
+| `findings/rq2_controllable_atoms/criteria/criteria.md`, `criteria.json` | 규칙 검증, LOAO, 순위상관, 길이-방향 표 (`analysis/p3_criteria.py`) |
+| `findings/rq2_controllable_atoms/classification/none_type_examples.md` | "없음" 유형별 대표 응답 (`analysis/p3_none_examples.py`) |
+| `findings/rq2_controllable_atoms/human_check/` | 사람 판정 시트 2개와 judge 답(key). `judge/human_check.py`에 `--judge effect` 모드를 추가했다 |
+| `findings/rq2_controllable_atoms/design/HANDOFF_phase3.md` | 3단계 설계와 지시 (배경, 정의, 일정) |
+| `findings/rq2_controllable_atoms/design/P3_atom_selection.md` | atom 선정 근거 (상위 문서 미리보기) |
+| `report/alpha_study_results.xlsx` | 1~3단계 결과 엑셀 (`analysis/build_results_xlsx.py`) |
+| `findings/rq1_fixed_alpha/phase1_greedy/`, `findings/rq1_fixed_alpha/phase2_sampling/` | 1단계 greedy α별 지표, 2단계 judge 결과 (숫자만, 응답 원문 제외) |
 | `REPORT_BRIEF.md` | 보고서 작성용 정리 |
 | `atoms_cfg.py`, `judge/`, `analysis/p3_table.py` | 질문 세트, 판정 프롬프트(`ATOM_BEHAVIOR_P3`), 분류표 코드. 3단계 설정은 `ATOM_DICT=phase3` 환경 변수로 켠다 |
 

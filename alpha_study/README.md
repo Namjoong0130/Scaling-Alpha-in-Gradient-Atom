@@ -1,10 +1,10 @@
 # alpha_study: Atom별 적정 steering scale α 연구 (2단계)
 
 > **문서 지도 (2026-12-16, 1~3단계 완료)**
-> - 보고서용 전체 정리: [`REPORT_BRIEF.md`](REPORT_BRIEF.md)
-> - 모든 숫자: `reports/alpha_study_results.xlsx` (만들기: `python analysis/build_results_xlsx.py`)
-> - 단계별 결과: `reports/phase1/`(greedy), `reports/phase2/`(샘플링 + judge), `reports/phase3/`(atom 500개 사전)
-> - 3단계 문서: `docs/phase3/` (지시서, atom 선정, 결과 상세 `P3_RESULTS_HANDOFF.md`)
+> - 보고서용 전체 정리: [`report/REPORT_BRIEF.md`](../report/REPORT_BRIEF.md)
+> - 모든 숫자: `report/alpha_study_results.xlsx` (만들기: `python analysis/build_results_xlsx.py`)
+> - 단계별 결과: `findings/rq1_fixed_alpha/phase1_greedy/`(greedy), `findings/rq1_fixed_alpha/phase2_sampling/`(샘플링 + judge), `findings/rq2_controllable_atoms/`(atom 500개 사전)
+> - 3단계 문서: `findings/rq2_controllable_atoms/design/` (지시서, atom 선정, 결과 상세 `P3_RESULTS_HANDOFF.md`)
 > - 이 README는 2단계 방법(판정 기준, 신뢰구간, 실행법)의 상세 설명이다. 3단계도 같은 정의를 쓴다.
 > - 코드는 단계가 공유하므로 폴더를 나누지 않았다. 3단계 설정은 `ATOM_DICT=phase3` 환경 변수로 켠다.
 

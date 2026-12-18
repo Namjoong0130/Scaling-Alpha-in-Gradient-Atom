@@ -1,8 +1,8 @@
 """Phase 3, H3 + H4: criteria check (simple rules, leave-one-atom-out) and rank correlations, plus the
 direction/length check. Reads only the classification table and points.csv files, so no GPU / judge is needed.
 
-  python alpha_study/analysis/p3_criteria.py --table alpha_study/reports/phase3/table.csv \
-      --core-points alpha_study/reports/phase3/core_set/points.csv --out alpha_study/reports/phase3
+  python alpha_study/analysis/p3_criteria.py --table findings/rq2_controllable_atoms/classification/table.csv \
+      --core-points findings/rq2_controllable_atoms/core_set/points.csv --out findings/rq2_controllable_atoms/criteria
 
 Outputs: criteria.md (readable), criteria.json (numbers).
 

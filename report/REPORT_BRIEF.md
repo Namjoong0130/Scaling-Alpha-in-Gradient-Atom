@@ -1,7 +1,7 @@
 # 최종 보고서 작성용 정리 (1~3단계 전체, 2026-12-16)
 
 이 문서는 **최종 보고서를 대신 써 줄 Claude**에게 주는 자료다. 보고서에 들어가야 할 내용, 숫자, 해석, 단서를 빠짐없이 담았다.
-더 자세한 근거가 필요하면 `docs/phase3/P3_RESULTS_HANDOFF.md`(3단계 전체 정리)와 `reports/alpha_study_results.xlsx`(모든 숫자)를 본다.
+더 자세한 근거가 필요하면 `findings/rq2_controllable_atoms/P3_RESULTS_HANDOFF.md`(3단계 전체 정리)와 `report/alpha_study_results.xlsx`(모든 숫자)를 본다.
 
 ---
 
@@ -339,7 +339,7 @@
 
 ## 7. 판정 신뢰도
 
-### 7.1 대표 응답 직접 확인 (H5, `reports/phase3/none_type_examples.md`)
+### 7.1 대표 응답 직접 확인 (H5, `findings/rq2_controllable_atoms/classification/none_type_examples.md`)
 
 - **지식 atom의 "효과" 응답은 능력 상실이다:**
   - 382: 같은 문장 반복
@@ -437,7 +437,7 @@
 | 표 5 | 순위상관 | 엑셀 `35_순위상관` |
 | 표 6 | 길이-방향 8/8 | 엑셀 `36_길이방향` |
 | 표 7 | 사람 판정 일치도와 혼동행렬 | 엑셀 `40_사람판정_요약` |
-| 부록 | 응답 예시 (형식 atom 효과, 지식 atom 능력 상실, 누출) | `reports/phase3/none_type_examples.md`, `reports/phase3/core_set/examples.md` |
+| 부록 | 응답 예시 (형식 atom 효과, 지식 atom 능력 상실, 누출) | `findings/rq2_controllable_atoms/classification/none_type_examples.md`, `findings/rq2_controllable_atoms/core_set/examples.md` |
 
 ---
 
@@ -446,11 +446,11 @@
 | 경로 (`alpha_study/` 기준) | 내용 |
 |---|---|
 | `REPORT_BRIEF.md` | 이 문서 |
-| `reports/alpha_study_results.xlsx` | 1~3단계 모든 숫자 (시트 목록은 README 시트) |
-| `docs/phase3/P3_RESULTS_HANDOFF.md` | 3단계 상세 정리 (이 문서의 근거) |
-| `docs/phase3/HANDOFF_phase3.md` | 3단계 설계 지시서 |
-| `docs/phase3/P3_atom_selection.md` | atom 선정 근거 (승인됨) |
+| `report/alpha_study_results.xlsx` | 1~3단계 모든 숫자 (시트 목록은 README 시트) |
+| `findings/rq2_controllable_atoms/P3_RESULTS_HANDOFF.md` | 3단계 상세 정리 (이 문서의 근거) |
+| `findings/rq2_controllable_atoms/design/HANDOFF_phase3.md` | 3단계 설계 지시서 |
+| `findings/rq2_controllable_atoms/design/P3_atom_selection.md` | atom 선정 근거 (승인됨) |
 | `README.md` | 2단계 방법(판정 기준, 신뢰구간, 실행법) 상세 |
-| `reports/phase1/` | 1단계 greedy α별 지표 (응답 원문 제외) |
-| `reports/phase2/` | 2단계 judge 결과, 구간, RQ1 요약, 응답 예시 |
-| `reports/phase3/` | 3단계 분류표, α별 지표, 기준 검증, 사람 판정 |
+| `findings/rq1_fixed_alpha/phase1_greedy/` | 1단계 greedy α별 지표 (응답 원문 제외) |
+| `findings/rq1_fixed_alpha/phase2_sampling/` | 2단계 judge 결과, 구간, RQ1 요약, 응답 예시 |
+| `findings/rq2_controllable_atoms/` | 3단계 분류표, α별 지표, 기준 검증, 사람 판정 |

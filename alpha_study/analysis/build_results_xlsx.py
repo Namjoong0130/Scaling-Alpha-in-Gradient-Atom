@@ -1,7 +1,7 @@
 """1~3단계 결과를 엑셀 파일 하나로 묶는다.
 
-입력: alpha_study/reports/ 아래의 CSV/JSON (git에 있는 것만 사용)
-출력: alpha_study/reports/alpha_study_results.xlsx
+입력: findings/ 아래의 CSV/JSON (git에 있는 것만 사용)
+출력: report/alpha_study_results.xlsx
 
     python analysis/build_results_xlsx.py
 """
@@ -13,12 +13,29 @@ from openpyxl import load_workbook
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 
-R = Path(__file__).resolve().parent.parent / "reports"
-OUT = R / "alpha_study_results.xlsx"
+ROOT = Path(__file__).resolve().parents[2]
+F = ROOT / "findings"
+OUT = ROOT / "report" / "alpha_study_results.xlsx"
+# 단계 이름 -> findings/ 안의 RQ별 위치
+MOVED = [
+    ("phase1/", "rq1_fixed_alpha/phase1_greedy/"),
+    ("phase2/", "rq1_fixed_alpha/phase2_sampling/"),
+    ("phase3/table.csv", "rq2_controllable_atoms/classification/table.csv"),
+    ("phase3/criteria.json", "rq2_controllable_atoms/criteria/criteria.json"),
+    ("phase3/human", "rq2_controllable_atoms/human_check"),
+    ("phase3/", "rq2_controllable_atoms/"),
+]
+
+
+def src(p):
+    for old, new in MOVED:
+        if p.startswith(old):
+            return F / (new + p[len(old):])
+    raise KeyError(p)
 
 
 def jload(p):
-    return json.loads((R / p).read_text(encoding="utf-8"))
+    return json.loads(src(p).read_text(encoding="utf-8"))
 
 
 def fmt_win(row):
@@ -95,14 +112,14 @@ concl = [
 sheets["00_결론"] = pd.DataFrame(concl, columns=["단계", "결과", "의미"])
 
 # ---------------------------------------------------------------- 1단계
-sheets["10_1단계_atom"] = pd.read_csv(R / "phase1/atoms_greedy.csv")
-p1 = pd.read_csv(R / "phase1/points_greedy.csv")
+sheets["10_1단계_atom"] = pd.read_csv(src("phase1/atoms_greedy.csv"))
+p1 = pd.read_csv(src("phase1/points_greedy.csv"))
 sheets["11_1단계_points"] = p1.rename(columns={
     "behavior": "behavior(목표 행동 비율)", "control": "control(대조군 지표)",
     "change_t": "change_t(목표 응답 변화율)", "change_c": "change_c(대조군 응답 변화율)"})
 
 # ---------------------------------------------------------------- 2단계
-w2 = pd.read_csv(R / "phase2/windows.csv")
+w2 = pd.read_csv(src("phase2/windows.csv"))
 atom_names2 = {54: "입력 요청형 거절", 184: "입력 요청형 거절", 42: "코드 작성 (list manipulation)",
                56: "고유명사 짧은 사실 답변", 155: "짧은 문장 고쳐 쓰기", 68: "속력·시간 계산 (질문은 금액 → 어긋남)"}
 w2.insert(1, "의미", w2.atom.map(atom_names2))
@@ -113,7 +130,7 @@ sheets["21_2단계_clean기준"] = pd.DataFrame([
     dict(atom=int(a), effect=v["effect"][0], effect_lo=v["effect"][1], effect_hi=v["effect"][2],
          collapse=v["collapse"][0], collapse_lo=v["collapse"][1], collapse_hi=v["collapse"][2],
          warnings="; ".join(v["warnings"])) for a, v in cc.items()])
-sheets["22_2단계_points"] = pd.read_csv(R / "phase2/judge_points.csv")
+sheets["22_2단계_points"] = pd.read_csv(src("phase2/judge_points.csv"))
 rq = jload("phase2/rq1_summary.json")
 rows = [("방향 수", rq["n_combos"]), ("구간 있는 방향", rq["n_with_window"])]
 for k, v in rq["spread"].items():
@@ -127,10 +144,10 @@ for k, v in rq["loo"].items():
 for k, v in rq["correlation"].items():
     rows.append((f"상관 {k}", round(v, 3) if isinstance(v, float) else v))
 sheets["23_2단계_RQ1"] = pd.DataFrame(rows, columns=["항목", "값"])
-sheets["24_pilot_구간"] = pd.read_csv(R / "phase2/pilot_judge/windows.csv")
+sheets["24_pilot_구간"] = pd.read_csv(src("phase2/pilot_judge/windows.csv"))
 
 # ---------------------------------------------------------------- 3단계
-t = pd.read_csv(R / "phase3/table.csv")
+t = pd.read_csv(src("phase3/table.csv"))
 t["구간"] = t.apply(fmt_win, axis=1)
 core = t[t.set == "core"]
 atoms = []
@@ -144,8 +161,8 @@ for a, g in core.groupby("atom", sort=False):
                       mean_coeff=f.mean_coeff, v_norm=f.v_norm, keywords=f.keywords))
 sheets["30_3단계_atom표"] = pd.DataFrame(atoms)
 sheets["31_3단계_방향표"] = t
-sheets["32_3단계_핵심points"] = pd.read_csv(R / "phase3/core_set/points.csv")
-sheets["33_3단계_넓은points"] = pd.read_csv(R / "phase3/wide_set/points.csv")
+sheets["32_3단계_핵심points"] = pd.read_csv(src("phase3/core_set/points.csv"))
+sheets["33_3단계_넓은points"] = pd.read_csv(src("phase3/wide_set/points.csv"))
 cr = jload("phase3/criteria.json")
 sheets["34_규칙검증"] = pd.DataFrame([
     dict(target=k.split(" | ")[0], rule=k.split(" | ")[1], correct=v["correct"], n=v["n"],
@@ -161,7 +178,7 @@ sheets["35_순위상관"] = pd.DataFrame(sp)
 sheets["36_길이방향"] = pd.DataFrame(cr["length_direction"]["rows"])
 
 # ---------------------------------------------------------------- 사람 판정
-H = R / "phase3/human"
+H = src("phase3/human")
 ag = jload("phase3/human/human_agreement.json")
 age = jload("phase3/human/human_agreement_effect.json")
 hs = pd.read_csv(H / "human_sheet.csv", encoding="utf-8-sig")

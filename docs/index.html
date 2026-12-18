@@ -1,263 +1,396 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gradient Atoms: Unsupervised Discovery and Steering of Model Behaviors</title>
-    <meta name="description" content="Gradient Atoms: Unsupervised Discovery, Attribution and Steering of Model Behaviors via Sparse Decomposition of Training Gradients">
-    <meta name="keywords" content="gradient atoms, interpretability, steering vectors, sparse dictionary learning, training data attribution">
-    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
-    <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <script>
-        (function() {
-            try {
-                var saved = localStorage.getItem('theme');
-                var theme = saved === 'dark' || saved === 'light' ? saved : 'light';
-                document.documentElement.setAttribute('data-theme', theme);
-            } catch (e) {
-                document.documentElement.setAttribute('data-theme', 'light');
-            }
-        })();
-    </script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    <script>
-        window.MathJax = {
-            tex: { ams: { multlineWidth: '85%' }, tags: 'ams' },
-            chtml: { scale: 1.0, displayAlign: 'center' },
-            output: { font: 'mathjax-modern', displayOverflow: 'overflow' }
-        };
-    </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which Gradient Atoms Can You Steer, and How Hard? · Scaling α in weight-space steering</title>
+<meta name="description" content="A measurement study on Gradient Atoms weight-space steering: which atoms have a usable steering window, and which steering scale α to use.">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-global-bg text-global-text antialiased">
-    <!-- Scroll progress bar -->
-    <div class="scroll-progress" id="scroll-progress"></div>
+<body>
 
-    <!-- Floating particle canvas -->
-    <canvas id="particle-canvas"></canvas>
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="#">Scaling α in Gradient Atoms</a>
+    <a href="#rq1">RQ1</a>
+    <a href="#rq2">RQ2</a>
+    <a href="#takeaways">Takeaways</a>
+    <a href="https://github.com/Namjoong0130/Scaling-Alpha-in-Gradient-Atom">GitHub</a>
+  </div>
+</nav>
 
-    <!-- Organic background blobs -->
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="blob blob-3"></div>
+<main class="wrap">
 
-    <!-- Theme Toggle Button -->
-    <button id="theme-toggle" class="theme-toggle-btn" aria-label="Switch to dark theme">
-        <svg class="sun-icon" fill="currentColor" viewBox="0 0 20 20">
-            <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path>
-        </svg>
-        <svg class="moon-icon" fill="currentColor" viewBox="0 0 20 20">
-            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-        </svg>
-    </button>
+<header class="hero">
+  <div class="kicker">Research project · Weight-space steering</div>
+  <h1>Which gradient atoms can you steer, and how hard should you push?</h1>
+  <p class="sub">A measurement study of the steering scale α in <em>Gradient Atoms</em>: where the usable window between
+    “no effect” and “broken answers” exists, where it does not, and how to tell before you steer.</p>
+  <div class="meta"><span>Namjoong Im</span><span>POSTECH CSE research project, Fall 2026</span><span>Advisor: Prof. Dongwoo Kim</span></div>
+  <div class="buttons">
+    <a class="btn primary" href="https://github.com/Namjoong0130/Scaling-Alpha-in-Gradient-Atom/blob/main/report/final_report_ko.pdf">Full report (PDF, Korean)</a>
+    <a class="btn" href="https://github.com/Namjoong0130/Scaling-Alpha-in-Gradient-Atom">Code &amp; data</a>
+    <a class="btn" href="https://arxiv.org/abs/2603.14665">Original paper (Rosser, 2026)</a>
+  </div>
 
-    <!-- Main Content -->
-    <main class="mx-auto max-w-3xl px-4 sm:px-8">
-        <!-- Hero Section -->
-        <section id="hero" class="mb-16 text-center">
-            <!-- Spinning atom diagram -->
-            <div class="atom-diagram">
-                <div class="nucleus"></div>
-                <div class="orbit orbit-1"><div class="electron electron-1"></div></div>
-                <div class="orbit orbit-2"><div class="electron electron-2"></div></div>
-                <div class="orbit orbit-3"><div class="electron electron-3"></div></div>
-            </div>
+  <div class="tldr">
+    <h2>TL;DR</h2>
+    <ol>
+      <li><strong>Picking α is the easy part.</strong> When a direction has a usable window at all, one fixed α
+        covers it. In the main dictionary, α&nbsp;≈&nbsp;1 sits inside both windows for 6 of 8 controllable atoms.</li>
+      <li><strong>The hard part is whether a window exists.</strong> Only atoms that change the
+        <span class="form">form</span> of an answer (asking for clarification, lists, message format, tone) are truly
+        steerable in both directions. Atoms about <span class="know">knowledge or skill</span> (facts, arithmetic,
+        grammar) mostly just break.</li>
+      <li><strong>A two-condition rule predicts it before steering:</strong> the atom is a form atom <em>and</em> the clean
+        model shows the behaviour 10–90% of the time. This gets 22 of 23 atoms right.</li>
+      <li><strong>Which sign increases the behaviour is arbitrary,</strong> but it is always the direction that makes
+        answers longer (8 of 8).</li>
+    </ol>
+  </div>
 
-            <h1 class="title mb-4">Gradient Atoms</h1>
-            <p class="hero-subtitle"><strong>Unsupervised Discovery, Attribution and Steering of Model Behaviors via Sparse Decomposition of Training Gradients</strong></p>
+  <div class="stats">
+    <div class="stat"><b>5 / 12</b><small>RQ1 directions with a window; one α of 3–5 covers all of them</small></div>
+    <div class="stat"><b>27 / 46</b><small>core-set directions with a window (RQ2)</small></div>
+    <div class="stat"><b>22 / 23</b><small>atoms classified correctly by “form AND headroom”</small></div>
+    <div class="stat"><b>14 / 70</b><small>random-atom directions with a window</small></div>
+  </div>
 
-            <div class="authors mb-4">
-                <ul class="list-inline">
-                    <li><a href="https://jrosser.co.uk">J Rosser</a></li>
-                </ul>
-            </div>
+  <nav class="toc">
+    <a href="#background">1 · Background: steering with gradient atoms</a>
+    <a href="#measure">2 · How we measure a usable window</a>
+    <a href="#rq1">3 · RQ1: is one fixed α enough?</a>
+    <a href="#rq2">4 · RQ2: which atoms have a window?</a>
+    <a href="#criteria">5 · A rule you can check before steering</a>
+    <a href="#length">6 · Which sign increases the behaviour?</a>
+    <a href="#reliability">7 · How much to trust the judge</a>
+    <a href="#takeaways">8 · Takeaways and limits</a>
+  </nav>
+</header>
 
-            <div class="affiliations mb-4">
-                <ul class="list-inline">
-                    <li><a href="https://www.ox.ac.uk/"><img src="assets/oxford_logo.png" height="48px" alt="Oxford"></a></li>
-                    <li><a href="https://foersterlab.com/"><img src="assets/flair_logo.png" height="48px" alt="FLAIR"></a></li>
-                </ul>
-            </div>
+<!-- ============================================================ -->
+<section id="background">
+<h2><span class="num">01</span>Background: steering with gradient atoms</h2>
+<p><a href="https://arxiv.org/abs/2603.14665">Gradient Atoms</a> [1] decomposes the training gradients of a
+  fine-tuned model into a sparse dictionary. Each dictionary element, an <em>atom</em>, is a direction shared by
+  many training documents. Reading the top documents of an atom tells you what behaviour it stands for, for example
+  “asks the user for more input” or “answers as a numbered list”. Mapping an atom back to LoRA weight space gives a
+  steering vector <code>v</code>, and the model is steered by moving its adapter weights along it:</p>
+<div class="eq">θ = θ₀ − sign · α · v &nbsp;&nbsp;&nbsp;&nbsp;<span class="muted">toward: sign = +1, away: sign = −1</span></div>
+<p>The names <em>toward</em> and <em>away</em> are only a convention. Neither one is guaranteed to increase the
+  behaviour. The scale <strong>α</strong> decides everything. Too small and nothing changes. Too large and the
+  model starts producing broken text. The original paper steered a handful of atoms with
+  α&nbsp;∈&nbsp;{0.5,&nbsp;1,&nbsp;2,&nbsp;5,&nbsp;10}. A dictionary has hundreds of atoms, though, and hand-tuning α
+  per atom does not scale.</p>
+<p>Activation steering has work on controlling strength while limiting side effects [5]. Weight-space steering
+  differs from it at higher order [2], and choosing its scale is still an open problem [3]. Picking coefficients on a
+  validation set, as in task arithmetic [4], works for a few directions but not for hundreds of unsupervised ones,
+  whose norms and meanings vary from atom to atom.</p>
 
-            <div class="action-buttons">
-                <ul class="nav nav-pills nav-justified">
-                    <li><a href="assets/Gradient_Atoms.pdf"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg><h4>Paper</h4></a></li>
-                    <li><a href="https://github.com/jrosseruk/gradient_atoms"><span class="icon icon-github" aria-hidden="true"></span><h4>Code</h4></a></li>
-                </ul>
-            </div>
-        </section>
+<div class="pipe">
+  <div class="lbl">Upstream pipeline (Rosser, 2026)</div>
+  <div class="row">
+    <div class="box"><b>LoRA fine-tune</b><span>Gemma-3 4B → clean adapter θ₀</span></div>
+    <div class="arrow">→</div>
+    <div class="box"><b>EK-FAC</b><span>curvature [6]</span></div>
+    <div class="arrow">→</div>
+    <div class="box"><b>Per-doc gradients</b><span>projected to eigenbasis</span></div>
+    <div class="arrow">→</div>
+    <div class="box"><b>Sparse dictionary</b><span>atoms = shared directions</span></div>
+    <div class="arrow">→</div>
+    <div class="box"><b>Steering vector v</b><span>back in LoRA space</span></div>
+  </div>
+  <div class="lbl">This study: measurement procedure</div>
+  <div class="row ours">
+    <div class="box"><b>α grid</b><span>both signs, 11–17 values + refinement</span></div>
+    <div class="arrow">→</div>
+    <div class="box"><b>Sample</b><span>20 questions × 5 samples</span></div>
+    <div class="arrow">→</div>
+    <div class="box"><b>LLM judges</b><span>effect (A/B) + collapse</span></div>
+    <div class="arrow">→</div>
+    <div class="box"><b>Bootstrap CI</b><span>vs clean-vs-clean null</span></div>
+    <div class="arrow">→</div>
+    <div class="box"><b>Window</b><span>[α_on, α_col)</span></div>
+  </div>
+</div>
 
-        <!-- TLDR Section -->
-        <section id="tldr" class="mb-16">
-            <div class="prose">
-                <h2>TL;DR</h2>
-                <p>We decompose per-document training gradients into sparse components ("atoms") and find that the highest-coherence ones correspond to recognisable task-type behaviors like arithmetic, refusal, and yes/no classification. These atoms also work as steering vectors: applying the bulleted-lists atom takes bullet usage from 33% to 94%, and removing the refusal atom suppresses systematic refusal from 50% to 0%. No behavioral labels needed.</p>
-            </div>
-        </section>
+<p><strong>Research questions.</strong></p>
+<ul>
+  <li><strong>RQ1.</strong> Can one fixed α give an in-window effect for every atom? If so, no per-atom α
+    selection is needed. If not, we need to know how α varies.</li>
+  <li><strong>RQ2.</strong> Which atom directions have a usable window and which do not? What do the ones without a
+    window have in common, and can we tell <em>before</em> steering?</li>
+</ul>
+</section>
 
-        <!-- Divider -->
-        <div class="section-divider"><div class="divider-dot"></div><div class="divider-dot"></div><div class="divider-dot"></div></div>
+<!-- ============================================================ -->
+<section id="measure">
+<h2><span class="num">02</span>How we measure a usable window</h2>
+<p>A first, greedy-decoding attempt (phase 1) used one answer per question and per-atom rules. It failed a basic sanity
+  check. A <em>random</em> direction of the same norm, at an α so small that the KL divergence from the clean model
+  is ≈&nbsp;0, still changed about 17–20% of answers to unrelated control questions. Real effects could not be told
+  apart from ordinary noise. The procedure below (phase 2 onward) fixes that. Every atom is measured the same
+  way, and the only atom-specific input is a one-sentence description of its behaviour.</p>
 
-        <!-- Scatter Figure -->
-        <section id="scatter" class="mb-16">
-            <div class="prose">
-                <figure>
-                    <img src="assets/atoms_scatter.png" alt="Scatter plot of 500 gradient atoms, colored by coherence. High-coherence atoms like Trivia Q&A, Grammar editing, and Yes/No classification are labeled.">
-                    <figcaption>500 atoms from sparse dictionary learning on 5,000 training gradients. Dot size and color encode coherence. 5 atoms exceed 0.5 coherence; 43 exceed 0.1.</figcaption>
-                </figure>
-            </div>
-        </section>
+<div class="table-wrap"><table>
+  <tr><th>Item</th><th>Definition</th></tr>
+  <tr><td><b>Effect judge</b></td><td>Shows a clean answer and a steered answer as “A” and “B” in random order, and asks
+    which one shows the atom’s behaviour more. Steered side = +1, clean side = −1, same = 0. The judge never knows
+    which answer is steered.</td></tr>
+  <tr><td><b>Collapse judge</b></td><td>Labels each of 20 × 5 answers to <em>unrelated</em> control questions as OK,
+    STRUCTURE (broken structure), PADDING (meaningless length), WRONG, or NO_ANSWER. Anything but OK counts as collapse.</td></tr>
+  <tr><td><b>Confidence interval</b></td><td>95% CI from a question-level bootstrap (2,000 resamples). Samples of the
+    same question are correlated, so whole questions are resampled. The reference is a null: clean sample j vs clean
+    sample j+1, judged the same way.</td></tr>
+  <tr><td><b>Effect onset α_on</b></td><td>First α whose effect CI no longer overlaps the null CI (sign recorded).</td></tr>
+  <tr><td><b>Collapse onset α_col</b></td><td>First α whose collapse-rate CI lower bound exceeds the null CI upper bound.</td></tr>
+  <tr class="hl"><td><b>Usable window</b></td><td><span class="mono">[α_on, α_col)</span>. Defined only when α_on &lt; α_col.</td></tr>
+</table></div>
 
-        <!-- Motivation -->
-        <section id="motivation" class="mb-16">
-            <div class="prose">
-                <h2>Motivation</h2>
-                <p>Most training data attribution (TDA) work asks: which training documents are responsible for this model behavior? You pick a behavior you care about, say the model refusing a question, and use influence functions or probes to score individual documents by how much they contributed. This is useful, but I think there's a complementary question worth asking.</p>
-                <p>Fine-tuning doesn't learn from individual documents in isolation. When a model learns to do arithmetic, that isn't because of any single arithmetic example. It's because hundreds of arithmetic examples all push the model's weights in roughly the same direction. The thing learned is a shared update direction, not a property of any individual document. So alongside "which document caused this behavior?", we can ask: <em>what are the common update directions that clusters of documents jointly induce?</em></p>
-                <p>That's the question Gradient Atoms tries to answer. The core idea is simple: documents that teach the model the same thing push its weights in the same direction. If we decompose the space of training gradients into sparse components, the highest-quality components should each isolate a recognisable behavior.</p>
-            </div>
-        </section>
+<p class="muted">Generation: temperature 1.0, top-p 0.95, top-k 64, with a fixed seed per (atom, direction, α). The judge
+  is <code>qwen2.5:7b</code> served locally by Ollama. All runs were on one RTX 4080 SUPER. Requiring the CIs to be
+  disjoint is stricter than a usual 5% test.</p>
+</section>
 
-        <div class="section-divider"><div class="divider-dot"></div><div class="divider-dot"></div><div class="divider-dot"></div></div>
+<!-- ============================================================ -->
+<section id="rq1">
+<h2><span class="num">03</span>RQ1: is one fixed α enough?</h2>
+<p>Phase 2 measured six atoms in both directions on 11 α values from 0.03 to 100. The atoms were: asks for
+  clarification (54, 184), code writing (42), short factual answers (56), rewriting sentences (155), and speed/time
+  arithmetic (68).</p>
 
-        <!-- Method -->
-        <section id="method" class="mb-16">
-            <div class="prose">
-                <h2>Method</h2>
-                <p>The method works with any fine-tuned model where you can compute per-document gradients. It doesn't depend on the architecture, the fine-tuning strategy, or the dataset. There are five steps.</p>
-                <p><strong>1. Compute per-document gradients.</strong> For each training example, take the gradient of the loss with respect to all trainable parameters. This gives you a vector that represents the direction the model's weights would move to get better at that document.</p>
-                <p><strong>2. Project and precondition.</strong> Raw gradient space is anisotropic — some directions have high curvature and would dominate any decomposition. We use EKFAC (<a href="https://arxiv.org/abs/2308.03296">Grosse et al., 2023</a>) to project gradients into an eigenspace and rescale so that every direction has roughly equal footing. This gives a large dimensionality reduction while preserving the directions most relevant to learning.</p>
-                <p><strong>3. Sparse dictionary learning.</strong> We normalize gradients to unit vectors (so we're looking at direction, not magnitude) and run sparse dictionary learning to decompose them into K atoms. The sparsity penalty encourages each atom to capture a single pattern rather than blending unrelated things together.</p>
-                <p><strong>4. Score coherence.</strong> For each atom, we check whether its top-activating documents actually have similar gradients in the original unprojected space. High coherence suggests the atom has found a shared computational motif rather than a projection artifact.</p>
-                <p><strong>5. Unproject to steering vectors.</strong> Any atom can be mapped back to a full parameter-space vector and applied as a weight perturbation. This is the same mechanism as curvature-aware model editing, except the direction was discovered unsupervised rather than hand-crafted.</p>
-            </div>
-        </section>
+<figure class="wide">
+  <img src="assets/fig/rq1_windows.png" alt="Usable windows of 12 directions on a log alpha axis. Five directions have windows: 54 toward [0.3,5), 54 away [0.3,20), 184 toward [1,10), 184 away [3,20), 42 toward [3,20). The other seven have none." loading="lazy">
+  <figcaption><b>Figure 1.</b> Usable windows of the 12 phase-2 directions. Bars are windows. Where there is no
+    window, ○ marks effect onset and ✕ marks collapse onset; the label on the right gives (effect onset / collapse onset).
+    The shaded band α&nbsp;=&nbsp;3–5 lies inside all five windows.</figcaption>
+</figure>
 
-        <!-- Experimental Setup -->
-        <section id="setup" class="mb-16">
-            <div class="prose">
-                <h2>Experimental Setup</h2>
-                <p>We applied this to Gemma-3 4B IT fine-tuned via LoRA (rank 8, on q_proj and v_proj across 34 layers), giving 2.2M trainable parameters across 136 LoRA modules. The training data is 5,000 instruction-response pairs from a general-purpose SFT mixture covering arithmetic, grammar correction, classification, code generation, QA, creative writing, and other tasks.</p>
-                <p>We extracted per-document gradients for all 5,000 examples, projected via EKFAC into 6,800 dimensions (50 eigencomponents per module, a 328x reduction), and ran dictionary learning with K=500 atoms and sparsity penalty \(\alpha=0.1\). Coherence was computed over the top 20 activating documents per atom using the raw 2.2M-dimensional gradients.</p>
-                <p>The whole pipeline ran in about 25 minutes. Gradient extraction took about 170 seconds on 8 A100s and the rest was CPU-only.</p>
-            </div>
-        </section>
+<p><strong>5 of 12 directions</strong> have a window: both directions of the two clarification atoms, plus code-writing
+  toward. A single α between 3 and 5 is inside every one of them. Fixing the KL divergence (0.26–0.67) instead of α
+  works for the same five. So <strong>where a window exists, a fixed α is enough</strong>, and there is no need to tune α
+  per atom.</p>
+<p>The other 7 directions have no window at <em>any</em> α. Their effect appears at the same α as collapse (42 away,
+  56 toward, 155 toward) or only after collapse (the remaining four). These directions are also why effect onset
+  spans 0.3 to 50, a 167× range. For them no choice of α gives an effect without damage.</p>
 
-        <div class="section-divider"><div class="divider-dot"></div><div class="divider-dot"></div><div class="divider-dot"></div></div>
+<div class="callout">
+<p><strong>From RQ1 to RQ2.</strong> The answer to RQ1 raises a more basic question: <em>before</em> choosing α, you need to
+  know whether the atom has a window at all. Phase 2 already hinted at the answer. The atoms with windows change the
+  <span class="form">form</span> of the answer (asking back, writing code). The ones without change
+  <span class="know">knowledge or skill</span> (facts, rewriting, arithmetic). Counter-intuitively, top-document
+  <em>coherence</em> was lower for the steerable atoms (0.08–0.11) than for the broken ones (0.73 and 0.57). Atom 68
+  was also a measurement mismatch: the atom is about speed/time problems but the evaluation questions were about money.</p>
+</div>
+</section>
 
-        <!-- What the atoms find -->
-        <section id="results" class="mb-16">
-            <div class="prose">
-                <h2>What the Atoms Find</h2>
-                <p>Out of 500 atoms, 5 had coherence above 0.5, 43 had coherence above 0.1, and the remaining 457 were below 0.1 (noise or overly broad mixtures). So most atoms are not interpretable — the method surfaces candidate behaviors, not a clean catalogue. But the ones that do have high coherence are interesting.</p>
+<!-- ============================================================ -->
+<section id="rq2">
+<h2><span class="num">04</span>RQ2: which atoms have a window?</h2>
+<p>Six atoms cannot test a rule, so phase 3 scaled up. It extracted gradients for all 5,000 fine-tuning documents
+  (2.23M LoRA parameters each, 42&nbsp;GB as a memmap), projected each module onto its top-50 EK-FAC eigenvectors, and
+  learned a 500-atom dictionary with <code>MiniBatchDictionaryLearning</code> (alpha 0.1). That is the same 10:1
+  document-to-atom ratio as the paper. Interpretable atoms (top-document coherence ≥ 0.1) went from 10 to 40.</p>
+<p>Two atom sets were measured:</p>
+<ul>
+  <li><strong>Core set, 23 atoms</strong>, each with a single readable behaviour and at least two atoms per family.
+    It has 12 <span class="form">form</span> atoms (clarify 349, 80; code 62, 75; list 422, 447; message 343, 107;
+    style 206, 333; classify 276, 242) and 11 <span class="know">knowledge/skill</span> atoms (rewrite 382, 310;
+    grammar 290, 419; fact 321, 108; arithmetic 429, 423; units 388, 303, 10068). Atom 10068 is phase-2 atom 68
+    re-measured with matching speed/time questions. These used 17 α values (0.1–100), refined at ×1.25 steps near the
+    window edges. That took 18,693 judge calls with 0 errors.</li>
+  <li><strong>Random set, 35 atoms</strong>, as a check on selection bias. They have no behaviour description, so a
+    “did it change from clean?” judge was used instead.</li>
+</ul>
+<p>The form/knowledge label, the criteria, and the thresholds were all fixed <em>before</em> looking at phase-3 results.</p>
 
-                <table>
-                    <thead>
-                        <tr><th>Rank</th><th>Coherence</th><th>Description</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr><td>1</td><td>0.725</td><td>Short factual Q&A — trivia with one-word answers</td></tr>
-                        <tr><td>2</td><td>0.672</td><td>Grammar and sentence editing</td></tr>
-                        <tr><td>3</td><td>0.647</td><td>Yes/No/True/False binary classification</td></tr>
-                        <tr><td>4</td><td>0.643</td><td>Simple arithmetic</td></tr>
-                        <tr><td>5</td><td>0.614</td><td>Multi-category classification and labeling</td></tr>
-                        <tr><td>6</td><td>0.499</td><td>Sentence transformation (voice, tense, translation)</td></tr>
-                        <tr><td>7</td><td>0.463</td><td>Sentence restructuring</td></tr>
-                        <tr><td>8</td><td>0.395</td><td>Multi-step arithmetic and unit conversions</td></tr>
-                        <tr><td>9</td><td>0.298</td><td>Mixed technical (code + translations)</td></tr>
-                        <tr><td>10</td><td>0.262</td><td>"Name an example of X" — entity retrieval</td></tr>
-                    </tbody>
-                </table>
+<figure class="tall">
+  <img src="assets/fig/rq2_core_windows.png" alt="Usable windows of all 46 core-set directions. Form atoms in the top half mostly have long windows starting below alpha 1; knowledge atoms in the bottom half mostly have none or short ones." loading="lazy">
+  <figcaption><b>Figure 2.</b> All 46 core-set directions. Blue bars are windows of form atoms and orange bars are
+    windows of knowledge atoms. The right-hand label is the sign of the effect (+ = steered answer shows the behaviour
+    more) or, if there is no window, its failure type.</figcaption>
+</figure>
 
-                <p>A few things jump out. The atoms cluster training data by <em>how the model responds</em> (arithmetic, classification, editing, code) rather than <em>what it responds about</em> (science, history, etc.). This is consistent with <a href="https://arxiv.org/abs/2411.12580">Ruis et al. (2024)</a>, who find that procedural knowledge is a primary driver of what models extract from training data. It makes sense — task format determines which weights are involved in producing the output, and gradients reflect weight usage.</p>
-                <p>Grammar correction shows up three times at decreasing coherence, and code generation five times. The dictionary is finding sub-clusters that may reflect different complexity levels or programming languages.</p>
-                <p>Bulleted lists and numbered lists get their own separate atoms with similar coherence scores, which suggests the model uses distinct weight pathways for "- item" vs "1. item" formatting.</p>
-                <p>Two atoms capture the model's tendency to reply "Please provide the input" when task instructions lack content. Nobody labeled these as refusal examples. The method surfaced them on its own, and as we'll see, they're separable enough that you can suppress the behavior with weight perturbations.</p>
-            </div>
-        </section>
+<p><strong>27 of 46 directions</strong> have a window. By atom, 10 are bidirectional, 7 one-way, and 6 have none.
+  Every direction eventually changes the model as α grows; none is insensitive. What differs is whether the change
+  arrives as <em>control</em> first or as <em>damage</em> first, and that splits cleanly by family:</p>
 
-        <!-- Steering -->
-        <section id="steering" class="mb-16">
-            <div class="prose">
-                <h2>Do Atoms Actually Steer Behavior?</h2>
-                <p>Finding interpretable clusters is nice but the critical question is whether these atoms correspond to actual computational structure. Do they produce predictable behavioral changes when applied as perturbations, or are they just statistical patterns that happen to look clean?</p>
-                <p>We tested this by unprojecting atoms back to parameter space and adding or subtracting scaled versions from the model weights. We swept alpha from 0.5 to 10.0 in both directions and evaluated on 100 test questions per behavior using regex-based detectors.</p>
+<div class="table-wrap"><table>
+  <tr><th></th><th><span class="form">Form</span> (12 atoms)</th><th><span class="know">Knowledge / skill</span> (11 atoms)</th></tr>
+  <tr><td>Atom class</td><td>bidirectional 8 · one-way 2 · none 2</td><td>bidirectional 2 · one-way 5 · none 4</td></tr>
+  <tr class="hl"><td>Directions with a window</td><td><b>18 / 24</b></td><td><b>9 / 22</b></td></tr>
+  <tr><td>Effect onset α (windowed)</td><td>min 0.2 · <b>median 0.47</b> · max 5</td><td>min 0.2 · <b>median 3.75</b> · max 25</td></tr>
+  <tr><td>Effect sign</td><td>all 8 bidirectional atoms flip sign between directions</td><td>7 of 9 are “−” (less correct, less performance)</td></tr>
+  <tr><td>Clean base rate</td><td>0.12–0.88 (except code 0.00 and 276 at 1.00)</td><td>8 of 11 at 1.00; 303 at 0.95</td></tr>
+</table></div>
 
-                <figure>
-                    <img src="assets/behavioral_steering.png" alt="Bar charts showing behavioral steering results across five atoms. Each subplot shows the effect of scaling the atom in both directions across different alpha values.">
-                    <figcaption>Behavioral atom steering: alpha sweep in both directions for five discovered atoms. Red = toward, Blue = away. Dashed line = unsteered baseline.</figcaption>
-                </figure>
+<p>The eight bidirectional form atoms (clarify, list, message, style) have wide windows that start at small α in
+  <em>both</em> directions. Window width, log(α_col/α_on), ranges from 0.63 to 4.13, and 15 of 16 directions are
+  at least 1.3 wide, meaning collapse starts at least about 3.7× later than the effect. The two directions push the
+  behaviour in opposite ways, so this is real control.</p>
+<p>Knowledge atoms are another story. The clean model already answers correctly (base rate 1.00), so there is
+  nothing to increase. The only change on offer is <em>losing</em> the skill. Most knowledge directions counted as
+  “windowed” are short degradation windows, 0.18–0.51 wide. Atom 382 is “−” in both directions. Atom 388 is “+” in
+  both, because answers with and without units are mixed. Neither is real bidirectional control. Even 10068, with
+  matched questions, is saturated toward and has only a narrow degradation window away.</p>
+<p>Form atoms also lose their window when there is no headroom. The questions never invite code, so code atoms
+  62 and 75 have a base rate of 0.00. Classifier 276 has 1.00: the clean model <em>already</em> answers with a bare
+  label, so there is no room to push that way, and pushing the other way adds explanations and breaks answers at the
+  same time.</p>
 
-                <table>
-                    <thead>
-                        <tr><th>Atom</th><th>Behavior</th><th>Baseline</th><th>Best increase</th><th>Best decrease</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr><td>#469</td><td>Bulleted lists</td><td>33%</td><td>94% (+61pp)</td><td>0% (-33pp)</td></tr>
-                        <tr><td>#161</td><td>Systematic refusal</td><td>50%</td><td>55% (+5pp)</td><td>0% (-50pp)</td></tr>
-                        <tr><td>#299</td><td>Numbered lists</td><td>58%</td><td>59% (+1pp)</td><td>8% (-50pp)</td></tr>
-                        <tr><td>#415</td><td>Yes/No classification</td><td>39%</td><td>51% (+12pp)</td><td>0% (-39pp)</td></tr>
-                        <tr><td>#64</td><td>Code generation</td><td>42%</td><td>58% (+16pp)</td><td>28% (-14pp)</td></tr>
-                    </tbody>
-                </table>
+<figure class="wide">
+  <img src="assets/fig/rq2_classes.png" alt="(a) Form atoms: 8 bidirectional, 2 one-way, 2 none. Knowledge atoms: 2 bidirectional, 5 one-way, 4 none. (b) Core 46 directions: 27 window, 9 saturated, 7 leak, 3 simultaneous. Random 70 directions: 14 window, 38 leak, 18 simultaneous." loading="lazy">
+  <figcaption><b>Figure 3.</b> (a) Atom class by family in the core set. (b) What happens to each direction.
+    <b>Saturated</b>: the clean model already shows the behaviour at the extreme (≥ 0.9 toward / ≤ 0.1 away), so effect
+    comes no earlier than collapse. <b>Leak</b>: unrelated answers break before the target behaviour moves.
+    <b>Simultaneous</b>: effect and collapse start at the same grid point.</figcaption>
+</figure>
 
-                <p>All five atoms steer behavior in at least one direction and four produce large effects. Bulleted lists go from a third to nearly all responses. Refusal is completely suppressible. Code generation shifts both ways.</p>
-                <p>Suppression seems consistently easier than amplification — all five atoms can suppress their target to near zero, but only two (bullets, code) achieve large increases. One interpretation is that suppressing a behavior means disrupting one pathway, while amplifying requires strengthening that pathway while also suppressing all the competing alternatives.</p>
-                <p>Coherence score doesn't predict steerability. The bulleted-list atom has coherence of only 0.103 but produces the largest steering effect (+61pp), while the yes/no atom has coherence 0.647 but gives only +12pp. Coherence measures how stereotyped the computation is; steerability also depends on how much the model's default behavior already relies on the target pathway.</p>
-                <p>When you suppress the refusal atom, the model stops asking for clarification on ambiguous inputs and just responds "Okay." Whether that's good or bad depends on the application, but you can find and control this behavior without ever having labeled refusal examples.</p>
-            </div>
-        </section>
+<h3>Random atoms: wide windows are rare</h3>
+<p>In the random set only <strong>14 of 70 directions</strong> have a window, and even those start changing at α
+  5–20, 10× or more later than core form atoms. Most fail by <em>leak</em> (38). Selection bias aside, atoms with a
+  wide control window are rare in the dictionary.</p>
+</section>
 
-        <div class="section-divider"><div class="divider-dot"></div><div class="divider-dot"></div><div class="divider-dot"></div></div>
+<!-- ============================================================ -->
+<section id="criteria">
+<h2><span class="num">05</span>A rule you can check before steering</h2>
+<p>Four candidate criteria came out of RQ1 and were fixed before phase 3. The target is a <em>true bidirectional</em>
+  atom, one with windows in both directions and opposite effect signs.</p>
+<div class="table-wrap"><table>
+  <tr><th>Criterion</th><th>Definition</th><th>Why</th></tr>
+  <tr><td>1 · Headroom</td><td>clean base rate 0.1–0.9</td><td>If the model always (or never) does it, there is nothing left to move; damage comes first.</td></tr>
+  <tr><td>2 · Both poles are normal</td><td>prior label: <span class="form">form</span> (how to answer) vs <span class="know">knowledge/skill</span> (what to answer)</td><td>Terse and elaborate answers are both fine. For knowledge, the opposite of correct is wrong.</td></tr>
+  <tr><td>3 · Selectivity</td><td>KL(target) / KL(control)</td><td>Hypothesis: if only target prompts move, effect comes before collapse.</td></tr>
+  <tr><td>4 · Measurability</td><td>questions can elicit the behaviour</td><td>Otherwise an effect cannot be seen (RQ1’s atom 68).</td></tr>
+</table></div>
 
-        <!-- Why this matters -->
-        <section id="discussion" class="mb-16">
-            <div class="prose">
-                <h2>Why This Matters</h2>
-                <p>Most interpretability and steering work starts from a known concept — "make the model more truthful" or "find the refusal direction." This requires someone to enumerate the behaviors they care about in advance. Gradient atoms work the other way around: you discover what candidate behaviors exist and then decide which ones matter. For fine-tuning specifically, this is a way to audit what a dataset actually teaches, including behaviors you didn't intend.</p>
-                <p>Coming back to the TDA point: if you want to understand what fine-tuning does to a model, looking at individual documents may not be the most natural lens. The thing learned is a shared direction that many documents contribute to. Gradient atoms give you those directions. It's the difference between asking "which pixel caused this edge?" and "what edges are in the image?"</p>
-                <p>The same decomposition that tells you what the model learned also gives you vectors to change it. Discovery and steering are usually separate research efforts with separate methods. Here they fall out of the same object, though not all discovered atoms produce strong steering effects and the relationship between coherence and steerability is not straightforward.</p>
-            </div>
-        </section>
+<div class="table-wrap"><table>
+  <tr><th>Rule (n = 23)</th><th class="num">Correct</th><th>Misses</th></tr>
+  <tr><td>R1 · form label ⇒ bidirectional</td><td class="num">19 / 23</td><td class="mono">62, 75, 242, 276</td></tr>
+  <tr><td>R2 · headroom ⇒ bidirectional</td><td class="num">20 / 23</td><td class="mono">242, 310, 388</td></tr>
+  <tr class="hl"><td><b>R3 · form AND headroom</b></td><td class="num"><b>22 / 23</b></td><td class="mono">242</td></tr>
+  <tr><td>R3′ · form AND base band re-fit on the other atoms</td><td class="num">22 / 23</td><td class="mono">242</td></tr>
+</table></div>
 
-        <!-- Limitations -->
-        <section id="limitations" class="mb-16">
-            <div class="prose">
-                <h2>Limitations</h2>
-                <ul>
-                    <li>Most atoms are not interpretable. Only 43 of 500 have coherence above 0.1, and only 5 above 0.5.</li>
-                    <li>Because the training data is instruction-following pairs with distinct formats, atoms recover task types rather than fine-grained semantic preferences.</li>
-                    <li>Behavioral metrics are regex-based surface detectors — we're measuring whether the response contains a code fence, not whether the generated code is any good.</li>
-                    <li>We've tested on one model (Gemma-3 4B), one dataset (5,000 instruction pairs), and one dictionary size (500 atoms).</li>
-                    <li>We keep 50 eigencomponents per module, giving 6,800 dimensions out of 2.2M. More dimensions might reveal additional structure.</li>
-                </ul>
-            </div>
-        </section>
+<p>The two conditions are each needed. 62, 75 and 276 are form atoms without headroom. 310 and 388 have headroom but
+  are knowledge atoms, and do not give real control. Re-fitting the thresholds on the data (R3′) does not do better,
+  so the pre-set 0.1/0.9 band is not overfit. The single miss, 242, has headroom (0.85), but its toward direction
+  leaks. Criterion 3, KL selectivity, has no explanatory power.</p>
 
-        <div class="section-divider"><div class="divider-dot"></div><div class="divider-dot"></div><div class="divider-dot"></div></div>
+<figure class="wide">
+  <img src="assets/fig/rq2_criteria.png" alt="(a) Bidirectional atoms mostly lie inside the 0.1-0.9 headroom band; most none and one-way atoms are knowledge atoms at base rate 1.0. (b) Spearman correlation with window width: coherence -0.45, base rate -0.44, mean coefficient -0.34, KL slope -0.34 are significant; active docs -0.14, KL selectivity +0.14 and norm +0.15 are not." loading="lazy">
+  <figcaption><b>Figure 4.</b> (a) Clean base rate vs atom class. The shaded band is the headroom range. (b) Spearman ρ
+    between dictionary statistics and window width (46 core directions; directions without a window have negative
+    width). Mean coeff. is the atom’s mean coefficient over documents where it is active; KL slope is how fast KL grows with α.</figcaption>
+</figure>
 
-        <!-- Citation Section -->
-        <section id="citation" class="mb-16">
-            <div class="prose">
-                <h3>Citation</h3>
-                <div class="citation-box">
-                    <textarea id="bibtex" class="bibtex-textarea" readonly>
-@inproceedings{gradient-atoms-2026,
-  title     = {Gradient Atoms: Unsupervised Discovery of Model Behaviors
-               via Sparse Decomposition of Training Gradients},
-  year      = {2026},
-  author    = {J Rosser}
-}</textarea>
-                </div>
-            </div>
-        </section>
-    </main>
+<p>Of the statistics you get for free from the dictionary, <strong>coherence</strong> (ρ = −0.45) and <strong>base
+  rate</strong> (ρ = −0.44) correlate most strongly, and negatively, with window width. Higher coherence means a
+  narrower window, which reproduces the RQ1 observation. Coherent atoms tend to be tight knowledge clusters.</p>
+</section>
 
-    <!-- Footer -->
-    <footer class="mx-auto max-w-3xl px-4 sm:px-8 py-8 text-center text-sm opacity-75">
-        <p>The website template was borrowed from <a href="http://easyacademicwebsite.github.io">Easy Academic Website Template</a> and <a href="http://jonbarron.info/">Jon Barron</a></p>
-    </footer>
+<!-- ============================================================ -->
+<section id="length">
+<h2><span class="num">06</span>Which sign increases the behaviour?</h2>
+<p>Among the eight bidirectional form atoms, <em>toward</em> increased the behaviour for only one (349). The sign of
+  the top-20 document coefficients predicts the right direction no better than chance (5 of 12). Answer
+  <strong>length</strong> does, though. Take the ratio of steered to clean answer length (median over α = 0.5, 1, 2).
+  The direction that increases the behaviour is the one with ratio &gt; 1, for <strong>8 of 8</strong> atoms.</p>
 
-    <script src="app.js"></script>
+<figure class="wide">
+  <img src="assets/fig/rq2_length.png" alt="For each of 8 bidirectional form atoms, the away direction makes answers about 1.3 to 2.2 times longer and the toward direction shorter, except atom 349 where toward is longer. The ringed, behaviour-increasing direction is always the longer one." loading="lazy">
+  <figcaption><b>Figure 5.</b> Length ratio per direction for the eight bidirectional form atoms. The ringed dot is the
+    direction that increases the behaviour; it is always the one with ratio above 1.</figcaption>
+</figure>
+
+<p>Clean answers here are often extremely short (“Requesting Friday off.”). The email format, the list and the
+  clarifying question all show up as answers get longer, so these form atoms may share a common <em>terse ↔
+  elaborate</em> axis. In practice: <strong>toward/away is arbitrary per atom</strong>. Measure both directions, or
+  check which one makes answers longer.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="reliability">
+<h2><span class="num">07</span>How much to trust the judge</h2>
+<p>Reading representative answers confirms that the “effects” of knowledge atoms really are skill loss (382 repeats
+  sentences; 423 gives wrong answers). One researcher also hand-labelled 50 collapse items and 50 effect items with
+  the judge’s answers hidden, and agreement with the judge was computed:</p>
+<div class="table-wrap"><table>
+  <tr><th>Judgment</th><th class="num">Agreement</th><th class="num">Cohen’s κ</th></tr>
+  <tr><td>Collapse, 5 labels</td><td class="num">0.68</td><td class="num">0.60</td></tr>
+  <tr class="hl"><td>Collapse yes/no (OK vs rest)</td><td class="num">0.90</td><td class="num">0.74</td></tr>
+  <tr><td>Effect, +1 / 0 / −1</td><td class="num">0.64</td><td class="num">0.46</td></tr>
+  <tr><td>Effect present vs absent</td><td class="num">0.70</td><td class="num">0.43</td></tr>
+</table></div>
+<p>The collapse judge missed <strong>none</strong> of the 35 items the human called collapsed. The effect judge agreed
+  on the sign in 17 of 20 cases but saw an effect the human did not in 14. Those extra calls trace to
+  length: in all 7 cases where only the judge said +1, the steered answer was longer. Windows may therefore be
+  estimated somewhat wide. Sign agreement is high and no collapse was missed, so the classification and rule R3 hold.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="takeaways">
+<h2><span class="num">08</span>Takeaways and limits</h2>
+<p>In the order you would apply them:</p>
+<h3>Step 1 · Keep only atoms that can be steered</h3>
+<p>Steering works, and only within limits, for atoms that change the <span class="form">form</span> of an answer, not
+  its content, and whose behaviour the clean model shows between 10% and 90% of the time. These two conditions
+  classify 22 of 23 atoms correctly. The atoms outside them lose their window to saturation or leak. All five atoms
+  steered in the original paper [1] are also form atoms.</p>
+<h3>Step 2 · Start at α ≈ 1</h3>
+<p>For the eight atoms that pass both conditions, the range where both directions work is:</p>
+<div class="table-wrap"><table>
+  <tr><th>Atom</th><th>Both-direction window</th><th>Atom</th><th>Both-direction window</th></tr>
+  <tr><td>349 clarify</td><td class="mono">[0.469, 3)</td><td>107 message</td><td class="mono">[0.2, 1.5)</td></tr>
+  <tr><td>80 clarify</td><td class="mono">[0.938, 3.75)</td><td>343 message</td><td class="mono">[0.3, 1.88)</td></tr>
+  <tr><td>422 list</td><td class="mono">[2.5, 9.38)</td><td>206 style</td><td class="mono">[0.5, 2.5)</td></tr>
+  <tr><td>447 list</td><td class="mono">[0.3, 1.5)</td><td>333 style</td><td class="mono">[2, 3.75)</td></tr>
+</table></div>
+<p><strong>α = 1 lies inside both windows for 6 of 8.</strong> Message atoms (107, 343) and list 447 work at smaller α
+  (≈ 0.3–1.5); list 422 and style 333 want larger α (≈ 2–4). No per-atom optimisation is needed: start at α ≈ 1 and
+  adjust within a few-fold range. The absolute scale depends on the dictionary, though. In the phase-2 dictionary the
+  good value was 3–5, so check it on any new dictionary.</p>
+
+<div class="callout warn">
+<p><strong>Limits.</strong> One model (Gemma-3 4B), one dictionary, one judge model, and a small human check (one
+  rater, 100 items). These are preliminary results, and the conclusions should be re-tested on other models and
+  dictionaries.</p>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<section id="repro">
+<h2><span class="num">09</span>Code, data and reproduction</h2>
+<p>Everything shown here is in the repository and organised by research question:</p>
+<ul>
+  <li><a href="https://github.com/Namjoong0130/Scaling-Alpha-in-Gradient-Atom/tree/main/findings/rq1_fixed_alpha"><code>findings/rq1_fixed_alpha/</code></a> covers phase 1 (greedy) and phase 2 (sampling + judge): windows, points and the RQ1 summary.</li>
+  <li><a href="https://github.com/Namjoong0130/Scaling-Alpha-in-Gradient-Atom/tree/main/findings/rq2_controllable_atoms"><code>findings/rq2_controllable_atoms/</code></a> covers phase 3: the dictionary, core/random sets, classification table, criteria and human check.</li>
+  <li><a href="https://github.com/Namjoong0130/Scaling-Alpha-in-Gradient-Atom/tree/main/alpha_study"><code>alpha_study/</code></a> holds the measurement code: sweep, judges, bootstrap and analysis scripts. The figures on this page come from <code>alpha_study/analysis/blog_figures.py</code>.</li>
+  <li><a href="https://github.com/Namjoong0130/Scaling-Alpha-in-Gradient-Atom/tree/main/report"><code>report/</code></a> holds the final report (Korean PDF) and a results workbook.</li>
+</ul>
+</section>
+
+<section id="refs">
+<h2><span class="num">—</span>References</h2>
+<ol class="refs">
+  <li>Rosser, J. (2026). Gradient Atoms: Unsupervised Discovery, Attribution and Steering of Model Behaviors via Sparse Decomposition of Training Gradients. <a href="https://arxiv.org/abs/2603.14665">arXiv:2603.14665</a>.</li>
+  <li>Adila, D., Cooper, J., Yun, A., Trost, A., &amp; Sala, F. (2026). Weight Updates as Activation Shifts: A Principled Framework for Steering. <a href="https://arxiv.org/abs/2603.00425">arXiv:2603.00425</a>.</li>
+  <li>Ostermann, S., Gurgurov, D., Baeumel, T., Hedderich, M. A., Lapuschkin, S., Samek, W., &amp; Schmitt, V. (2026). From Weights to Activations: Is Steering the Next Frontier of Adaptation? <a href="https://arxiv.org/abs/2604.14090">arXiv:2604.14090</a>.</li>
+  <li>Ilharco, G., Ribeiro, M. T., Wortsman, M., Gururangan, S., Schmidt, L., Hajishirzi, H., &amp; Farhadi, A. (2023). Editing Models with Task Arithmetic. ICLR 2023. <a href="https://arxiv.org/abs/2212.04089">arXiv:2212.04089</a>.</li>
+  <li>Stickland, A. C., Lyzhov, A., Pfau, J., Mahdi, S., &amp; Bowman, S. R. (2024). Steering Without Side Effects: Improving Post-Deployment Control of Language Models. <a href="https://arxiv.org/abs/2406.15518">arXiv:2406.15518</a>.</li>
+  <li>George, T., Laurent, C., Bouthillier, X., Ballas, N., &amp; Vincent, P. (2018). Fast Approximate Natural Gradient Descent in a Kronecker-factored Eigenbasis. NeurIPS 2018. <a href="https://arxiv.org/abs/1806.03884">arXiv:1806.03884</a>.</li>
+</ol>
+</section>
+
+<footer>
+  <p>This is an independent student project that builds on the public Gradient Atoms code and paper by J. Rosser [1].
+    It is not affiliated with or endorsed by the original author or their institution. Upstream code is used under the
+    Apache 2.0 license.</p>
+  <p>© 2026 Namjoong Im · <a href="https://github.com/Namjoong0130/Scaling-Alpha-in-Gradient-Atom">github.com/Namjoong0130/Scaling-Alpha-in-Gradient-Atom</a></p>
+</footer>
+
+</main>
 </body>
 </html>

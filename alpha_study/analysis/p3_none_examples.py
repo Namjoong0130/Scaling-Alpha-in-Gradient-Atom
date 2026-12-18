@@ -1,9 +1,9 @@
 """Phase 3, H5: representative responses for each "no window" type (and the cases flagged in the handoff),
 assembled from the judge_analyze examples.md files, with the table row for each direction on top.
 
-  python alpha_study/analysis/p3_none_examples.py --reports alpha_study/reports/phase3
+  python alpha_study/analysis/p3_none_examples.py --reports findings/rq2_controllable_atoms
 
-Output: none_type_examples.md in --reports. Picks are fixed below (2-3 per type, spread over families) so the
+Output: classification/none_type_examples.md in --reports. Picks are fixed below (2-3 per type, spread over families) so the
 file is reproducible; every pick's automatic type is checked against table.csv and printed if it disagrees.
 """
 from __future__ import annotations
@@ -42,10 +42,10 @@ def sections(path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--reports", required=True, help="folder with table.csv, core_set/, wide_set/")
+    ap.add_argument("--reports", required=True, help="folder with classification/table.csv, core_set/, wide_set/")
     a = ap.parse_args()
     R = Path(a.reports)
-    t = pd.read_csv(R / "table.csv")
+    t = pd.read_csv(R / "classification" / "table.csv")
     sec = {"core": sections(R / "core_set" / "examples.md"), "wide": sections(R / "wide_set" / "examples.md")}
     cols = ["atom", "direction", "family", "atom_class", "alpha_on", "effect_sign", "alpha_collapse", "window",
             "none_type", "base_rate", "kl_ratio_med", "coherence"]
@@ -63,8 +63,8 @@ def main():
             md.append("\n| " + " | ".join(cols) + " |\n|" + "---|" * len(cols) + "\n| " +
                       " | ".join("" if pd.isna(r.get(c)) else str(r.get(c)) for c in cols) + " |\n\n")
             md.append(sec[s].get((atom, kind), "(no examples section)").replace("\n## atom", "\n### atom") + "\n")
-    (R / "none_type_examples.md").write_text("".join(md), encoding="utf-8")
-    print("->", R / "none_type_examples.md", f"({sum(len(p) for _, _, p in PICKS)} directions)")
+    (R / "classification" / "none_type_examples.md").write_text("".join(md), encoding="utf-8")
+    print("->", R / "classification" / "none_type_examples.md", f"({sum(len(p) for _, _, p in PICKS)} directions)")
 
 
 if __name__ == "__main__":
